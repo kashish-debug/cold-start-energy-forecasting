@@ -1,0 +1,78 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Environment variables & secrets
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.cert
+secrets/
+
+# IDE & Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Raw dataset files and large local data files under data/raw/ by default
+data/raw/
+data/processed/
+data/interim/
+data/*.csv
+data/*.parquet
+data/*.h5
+data/*.zip
+data/*.tar.gz
+data/*.json
+
+# Explicitly allow data/README.md to be tracked
+!data/
+!data/README.md
+!data/**/README.md
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
