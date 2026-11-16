@@ -1,21 +1,23 @@
 """
 Model B: Similarity-Based Historical Donor Transfer (kNN, k=5).
 Protocol Version: 1.7 (Section 6)
+Pure NumPy & standard-library datetime implementation.
 """
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Tuple
+from datetime import datetime
+from typing import List, Optional, Tuple
 
 import numpy as np
-import pandas as pd
 
 
 # -----------------------------------------------------------------------------
 # 1. Prediction Template Construction (Section 6.1)
 # -----------------------------------------------------------------------------
 def build_donor_prediction_template(
-    donor_series: pd.Series,
+    donor_timestamps: List[datetime],
+    donor_readings: np.ndarray,
 ) -> Optional[np.ndarray]:
     """
     Protocol Section 6.1:
@@ -31,14 +33,13 @@ def build_donor_prediction_template(
     Returns:
         norm_template: 168-element unit-mean normalized template, or None if disqualified.
     """
-    v = donor_series.to_numpy(dtype=np.float64)
-    valid_mask = np.isfinite(v) & (v >= 0)
+    valid_mask = np.isfinite(donor_readings) & (donor_readings >= 0)
     if np.sum(valid_mask) < 605:
         return None
 
     # Weekday 0=Monday, ..., 6=Sunday
-    weekdays = donor_series.index.weekday.to_numpy()
-    hours = donor_series.index.hour.to_numpy()
+    weekdays = np.array([dt.weekday() for dt in donor_timestamps], dtype=np.int32)
+    hours = np.array([dt.hour for dt in donor_timestamps], dtype=np.int32)
     bins = 24 * weekdays + hours
 
     template = np.full(168, np.nan, dtype=np.float64)
@@ -46,7 +47,7 @@ def build_donor_prediction_template(
     for k in range(168):
         mask_k = (bins == k) & valid_mask
         if np.any(mask_k):
-            template[k] = np.mean(v[mask_k])
+            template[k] = np.mean(donor_readings[mask_k])
 
     # Check edge slots (k=0 and k=167) - extrapolation strictly prohibited
     if np.isnan(template[0]) or np.isnan(template[167]):
@@ -95,7 +96,7 @@ def build_donor_prediction_template(
 # 2. Similarity Vector Construction (Section 6.2)
 # -----------------------------------------------------------------------------
 def construct_similarity_vector(
-    series: pd.Series,
+    readings: np.ndarray,
     history_days: int,
 ) -> np.ndarray:
     """
@@ -109,7 +110,7 @@ def construct_similarity_vector(
                 NO single-week fallback.
     Missing values preserved as NaN (NO interpolation).
     """
-    v = series.to_numpy(dtype=np.float64)
+    v = readings
 
     if history_days in (1, 3, 7):
         expected_len = 24 * history_days
@@ -222,7 +223,7 @@ def select_top5_donors(
 
 
 def generate_forecast_model_b(
-    target_calib_series: pd.Series,
+    calib_readings: np.ndarray,
     top5_templates: List[np.ndarray],
 ) -> Optional[np.ndarray]:
     """
@@ -232,8 +233,7 @@ def generate_forecast_model_b(
     if len(top5_templates) != 5:
         return None
 
-    v_calib = target_calib_series.to_numpy(dtype=np.float64)
-    calib_valid = v_calib[np.isfinite(v_calib) & (v_calib >= 0)]
+    calib_valid = calib_readings[np.isfinite(calib_readings) & (calib_readings >= 0)]
     if len(calib_valid) == 0:
         return None
 

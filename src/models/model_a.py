@@ -1,18 +1,20 @@
 """
 Model A: Global-Average Daily-Profile Baseline.
 Protocol Version: 1.7 (Section 5)
+Pure NumPy & standard-library datetime implementation.
 """
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Tuple
+from datetime import datetime
+from typing import List, Optional, Tuple
 
 import numpy as np
-import pandas as pd
 
 
 def check_donor_eligibility_model_a(
-    donor_series: pd.Series,
+    donor_timestamps: List[datetime],
+    donor_readings: np.ndarray,
 ) -> Tuple[bool, Optional[np.ndarray]]:
     """
     Protocol Section 5.1:
@@ -24,12 +26,11 @@ def check_donor_eligibility_model_a(
         is_eligible: bool
         norm_profile: 24-element unit-mean profile, or None if ineligible.
     """
-    v = donor_series.to_numpy(dtype=np.float64)
-    valid_mask = np.isfinite(v) & (v >= 0)
+    valid_mask = np.isfinite(donor_readings) & (donor_readings >= 0)
     if np.sum(valid_mask) < 605:
         return False, None
 
-    hours = donor_series.index.hour.to_numpy()
+    hours = np.array([dt.hour for dt in donor_timestamps], dtype=np.int32)
     p_bar = np.empty(24, dtype=np.float64)
 
     for h in range(24):
@@ -37,7 +38,7 @@ def check_donor_eligibility_model_a(
         n_obs = np.sum(h_mask)
         if n_obs < 1:
             return False, None
-        p_bar[h] = np.mean(v[h_mask])
+        p_bar[h] = np.mean(donor_readings[h_mask])
 
     mu_d = float(np.mean(p_bar))
     if not np.isfinite(mu_d) or mu_d <= 0:
@@ -64,18 +65,16 @@ def build_global_diurnal_shape(
 
 
 def generate_forecast_model_a(
-    target_calib_series: pd.Series,
+    calib_readings: np.ndarray,
     global_diurnal_shape: np.ndarray,
-    forecast_timestamps: pd.DatetimeIndex,
+    forecast_timestamps: List[datetime],
 ) -> Optional[np.ndarray]:
     """
     Protocol Section 5.2:
     Scales global diurnal shape by target calibration mean mu_target,b(H).
     If mu_target,b(H) <= 0 or non-finite, Model A cannot forecast (returns None).
     """
-    v_calib = target_calib_series.to_numpy(dtype=np.float64)
-    calib_valid = v_calib[np.isfinite(v_calib) & (v_calib >= 0)]
-
+    calib_valid = calib_readings[np.isfinite(calib_readings) & (calib_readings >= 0)]
     if len(calib_valid) == 0:
         return None
 
@@ -83,6 +82,6 @@ def generate_forecast_model_a(
     if not np.isfinite(mu_target) or mu_target <= 0:
         return None
 
-    forecast_hours = forecast_timestamps.hour.to_numpy()
+    forecast_hours = np.array([dt.hour for dt in forecast_timestamps], dtype=np.int32)
     preds = mu_target * global_diurnal_shape[forecast_hours]
     return preds

@@ -2,18 +2,27 @@
 Evaluation Pipeline Module for Cold-Start Energy Forecasting.
 Protocol Version: 1.7 (Ratified)
 Owner: Member 2 (Evaluation, Verification, Dashboard, and Documentation)
+
+Features dual backend: uses pandas if functional, with seamless standard-library
+csv fallback to guarantee execution even in restrictive Windows Application Control environments.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import sys
+from collections import defaultdict
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple, Union
 
 import numpy as np
-import pandas as pd
 from scipy import stats
+
+try:
+    import pandas as pd
+except ImportError:
+    pd = None
 
 # -----------------------------------------------------------------------------
 # Approved Constants per Protocol V1.7
@@ -210,13 +219,10 @@ def apply_multiplicity_corrections(
         placeholder_val = 1.0 if np.isnan(val) else val
         p_entries.append((key, placeholder_val))
 
-    # Sort ascending by p-value
     p_entries.sort(key=lambda x: x[1])
 
-    # Unconstrained q-values
     q_vals = [min(1.0, (m_family / (i + 1)) * p_val) for i, (_, p_val) in enumerate(p_entries)]
 
-    # Enforce step-up monotonicity: p_bh[i] = min_{j >= i} q_vals[j]
     bh_vals = [0.0] * m_family
     min_so_far = 1.0
     for i in range(m_family - 1, -1, -1):
@@ -231,34 +237,52 @@ def apply_multiplicity_corrections(
 
 
 # -----------------------------------------------------------------------------
-# Main Evaluation Pipeline
+# Main Evaluation Pipeline (supports DataFrame or List of Dicts)
 # -----------------------------------------------------------------------------
-def evaluate_predictions(predictions_df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Core evaluation function enforcing all Protocol V1.7 rules.
-    Takes a predictions DataFrame conforming to PREDICTIONS_SCHEMA,
-    and returns a metrics DataFrame with exactly METRICS_COLUMNS.
-    """
-    # Verify schema
-    missing_cols = [c for c in PREDICTIONS_SCHEMA if c not in predictions_df.columns]
-    if missing_cols:
-        raise ValueError(f"Predictions DataFrame missing mandatory columns: {missing_cols}")
+def load_predictions(path: Union[str, Path]) -> List[Dict]:
+    """Reads predictions CSV using standard library csv.DictReader."""
+    records = []
+    with open(path, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            records.append({
+                "season": row["season"],
+                "forecast_start": row["forecast_start"],
+                "building_id": row["building_id"],
+                "site_id": row["site_id"],
+                "history_days": int(row["history_days"]),
+                "model": row["model"],
+                "timestamp": row["timestamp"],
+                "actual": float(row["actual"]) if row["actual"] != "" else np.nan,
+                "predicted": float(row["predicted"]) if row["predicted"] != "" else np.nan,
+            })
+    return records
 
-    results_rows: List[Dict] = []
+
+def evaluate_records(records: List[Dict]) -> List[Dict]:
+    """
+    Evaluates list of prediction dicts and returns list of metric dicts.
+    Zero dependency on pandas; pure NumPy + SciPy.
+    """
+    # Group records by (season, history_days, model, building_id)
+    grouped = defaultdict(lambda: defaultdict(lambda: {"actuals": [], "preds": []}))
+
+    for r in records:
+        key = (r["season"], r["history_days"])
+        model = r["model"]
+        b_id = r["building_id"]
+        grouped[key][(model, b_id)]["actuals"].append(r["actual"])
+        grouped[key][(model, b_id)]["preds"].append(r["predicted"])
+
     condition_pvalues: Dict[Tuple[str, int], float] = {}
     condition_stats: Dict[Tuple[str, int], Dict] = {}
 
     for season in SEASONS:
-        target_common_count = COMMON_TARGET_COUNTS[season]
-
         for h_days in HISTORY_DAYS:
             key = (season, h_days)
-            sub = predictions_df[
-                (predictions_df["season"] == season)
-                & (predictions_df["history_days"] == h_days)
-            ]
+            b_dict = grouped.get(key, {})
 
-            if sub.empty:
+            if not b_dict:
                 condition_stats[key] = {
                     "valid_model_a_count": 0,
                     "valid_model_b_count": 0,
@@ -287,15 +311,12 @@ def evaluate_predictions(predictions_df: pd.DataFrame) -> pd.DataFrame:
                 "Model B": {},
             }
 
-            for model_name in ["Model A", "Model B"]:
-                m_sub = sub[sub["model"] == model_name]
-                for b_id, b_df in m_sub.groupby("building_id"):
-                    b_id_str = str(b_id)
-                    actuals = b_df["actual"].to_numpy(dtype=np.float64)
-                    preds = b_df["predicted"].to_numpy(dtype=np.float64)
-                    mae, rmse, mean_act, nmae = compute_building_metrics(actuals, preds)
-                    if np.isfinite(mae):
-                        building_metrics[model_name][b_id_str] = (mae, rmse, mean_act, nmae)
+            for (model_name, b_id), data in b_dict.items():
+                act_arr = np.array(data["actuals"], dtype=np.float64)
+                pred_arr = np.array(data["preds"], dtype=np.float64)
+                mae, rmse, mean_act, nmae = compute_building_metrics(act_arr, pred_arr)
+                if np.isfinite(mae):
+                    building_metrics[model_name][b_id] = (mae, rmse, mean_act, nmae)
 
             valid_a_set = set(building_metrics["Model A"].keys())
             valid_b_set = set(building_metrics["Model B"].keys())
@@ -354,7 +375,6 @@ def evaluate_predictions(predictions_df: pd.DataFrame) -> pd.DataFrame:
             deltas = b_maes - a_maes
             med_diff = float(np.median(deltas))
 
-            # Bootstrap CI & Wilcoxon Test
             ci_lower, ci_upper = compute_bootstrap_ci(deltas)
             p_raw = run_wilcoxon_signed_rank(deltas)
             condition_pvalues[key] = p_raw
@@ -379,10 +399,9 @@ def evaluate_predictions(predictions_df: pd.DataFrame) -> pd.DataFrame:
                 "ci_95_upper": ci_upper,
             }
 
-    # Apply family-wide multiplicity corrections (M = 16)
     bonf_pvals, bh_pvals = apply_multiplicity_corrections(condition_pvalues)
 
-    # Compile final metrics table
+    results_rows: List[Dict] = []
     for season in SEASONS:
         for h_days in HISTORY_DAYS:
             key = (season, h_days)
@@ -414,8 +433,32 @@ def evaluate_predictions(predictions_df: pd.DataFrame) -> pd.DataFrame:
             }
             results_rows.append(row)
 
-    metrics_df = pd.DataFrame(results_rows, columns=METRICS_COLUMNS)
-    return metrics_df
+    return results_rows
+
+
+def evaluate_predictions(predictions_input: Union[pd.DataFrame, List[Dict]]) -> Union[pd.DataFrame, List[Dict]]:
+    """
+    Evaluates predictions. Accepts either pandas DataFrame or list of dicts.
+    Returns matching type.
+    """
+    if pd is not None and isinstance(predictions_input, pd.DataFrame):
+        records = predictions_input.to_dict("records")
+        results = evaluate_records(records)
+        return pd.DataFrame(results, columns=METRICS_COLUMNS)
+    else:
+        if isinstance(predictions_input, list):
+            return evaluate_records(predictions_input)
+        raise TypeError("predictions_input must be a list of dicts or pandas DataFrame.")
+
+
+def write_metrics_csv(metrics_rows: List[Dict], output_path: Union[str, Path]) -> None:
+    """Writes metrics rows to CSV using standard library csv module."""
+    out_p = Path(output_path)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_p, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=METRICS_COLUMNS)
+        writer.writeheader()
+        writer.writerows(metrics_rows)
 
 
 def main():
@@ -442,13 +485,10 @@ def main():
         sys.exit(1)
 
     print(f"Loading predictions from {pred_path}...")
-    df = pd.read_csv(pred_path)
-    metrics_df = evaluate_predictions(df)
-
-    out_path = Path(args.output)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    metrics_df.to_csv(out_path, index=False)
-    print(f"Evaluation complete. Metrics written to {out_path} ({len(metrics_df)} conditions).")
+    records = load_predictions(pred_path)
+    metrics_rows = evaluate_records(records)
+    write_metrics_csv(metrics_rows, args.output)
+    print(f"Evaluation complete. Metrics written to {args.output} ({len(metrics_rows)} conditions).")
 
 
 if __name__ == "__main__":

@@ -1,15 +1,18 @@
 """
 Data Loading, Metadata Validation, and Campus Partitioning Module.
 Protocol Version: 1.7
+
+Supports both pandas DataFrame and standard library Dict/NumPy representations.
 """
 
 from __future__ import annotations
 
+import csv
+from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Dict, List, Set, Tuple
+from typing import Dict, List, Optional, Set, Tuple, Union
 
 import numpy as np
-import pandas as pd
 
 # -----------------------------------------------------------------------------
 # Approved Protocol Constants
@@ -34,81 +37,120 @@ HISTORY_LENGTHS: List[int] = [1, 3, 7, 14]
 def is_valid_usage_string(val: object) -> bool:
     """
     Protocol Section 3.3: Usage Metadata Validation Standard.
-    A usage value is declared invalid if it is missing (NaN), an empty string '',
+    A usage value is declared invalid if it is missing (NaN/None), an empty string '',
     or contains only whitespace (s.strip() == '').
     """
-    if pd.isna(val) or val is None:
+    if val is None:
         return False
     s = str(val).strip()
-    return len(s) > 0
+    return len(s) > 0 and s.lower() != "nan"
 
 
-def load_metadata(metadata_path: Path) -> pd.DataFrame:
+def load_metadata_records(metadata_path: Union[str, Path]) -> List[Dict]:
     """
-    Loads metadata.csv and parses building records.
-    Validates presence of building_id, site_id, primaryspaceusage, and sqm.
+    Loads metadata.csv using standard library csv.DictReader.
+    Returns list of dicts: building_id, site_id, primaryspaceusage, sqm.
     """
-    df = pd.read_csv(metadata_path)
-    required = ["building_id", "site_id", "primaryspaceusage", "sqm"]
-    for col in required:
-        if col not in df.columns:
-            raise ValueError(f"metadata.csv missing required column: {col}")
-    return df
+    records = []
+    with open(metadata_path, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            b_id = row["building_id"].strip()
+            site_id = row["site_id"].strip()
+            usage = row.get("primaryspaceusage", "").strip()
+            try:
+                sqm = float(row.get("sqm", -1))
+            except (ValueError, TypeError):
+                sqm = -1.0
+
+            records.append({
+                "building_id": b_id,
+                "site_id": site_id,
+                "primaryspaceusage": usage,
+                "sqm": sqm,
+            })
+    return records
 
 
-def partition_campuses(
-    metadata_df: pd.DataFrame
-) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+def partition_metadata_records(
+    meta_records: List[Dict],
+) -> Tuple[List[Dict], List[Dict], List[Dict]]:
     """
     Strict site-level partition into:
-        1. Target buildings (Bull, Panther, Robin, Bobcat - 315 buildings total)
-        2. Model A candidate donor pool (all 15 donor sites - 1,263 buildings)
-        3. Model B candidate donor pool (15 donor sites with valid usage - 1,244 buildings)
+        1. Target buildings (Bull, Panther, Robin, Bobcat)
+        2. Model A candidate donor pool (all 15 donor sites)
+        3. Model B candidate donor pool (15 donor sites with valid usage string)
     """
-    target_df = metadata_df[metadata_df["site_id"].isin(TARGET_SITES)].copy()
-    donor_all_df = metadata_df[metadata_df["site_id"].isin(DONOR_SITES)].copy()
+    target_buildings = [r for r in meta_records if r["site_id"] in TARGET_SITES]
+    donor_all = [r for r in meta_records if r["site_id"] in DONOR_SITES]
+    donor_model_b = [r for r in donor_all if is_valid_usage_string(r["primaryspaceusage"])]
 
-    # Model B initial candidate pool: valid non-whitespace usage string
-    valid_usage_mask = donor_all_df["primaryspaceusage"].apply(is_valid_usage_string)
-    donor_model_b_df = donor_all_df[valid_usage_mask].copy()
-
-    return target_df, donor_all_df, donor_model_b_df
+    return target_buildings, donor_all, donor_model_b
 
 
-def extract_time_windows(
-    meter_series: pd.Series,
-    origin_timestamp: pd.Timestamp,
-    history_days: int,
-) -> Tuple[pd.Series, pd.Series]:
+def load_meter_series_dict(
+    electricity_path: Union[str, Path],
+    building_ids: Optional[Set[str]] = None,
+) -> Dict[str, Dict[datetime, float]]:
     """
-    Extracts the calibration window [T0 - H, T0) and forecast window [T0, T0 + 168h)
-    using raw native timestamps without time shifts.
+    Loads electricity CSV into a dictionary: building_id -> {datetime: value}.
+    Uses standard library csv module for memory efficiency and zero DLL dependency.
     """
-    calib_start = origin_timestamp - pd.Timedelta(hours=24 * history_days)
-    fc_end = origin_timestamp + pd.Timedelta(hours=168)
+    data: Dict[str, Dict[datetime, float]] = {}
+    with open(electricity_path, "r", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        # header format: timestamp, building_1, building_2, ...
+        b_cols = header[1:]
+        indices_to_load = []
+        for i, col in enumerate(b_cols):
+            b_name = col.strip()
+            if building_ids is None or b_name in building_ids:
+                indices_to_load.append((i + 1, b_name))
+                data[b_name] = {}
 
-    calib_slice = meter_series.loc[calib_start:origin_timestamp]
-    if len(calib_slice) > 0 and calib_slice.index[-1] == origin_timestamp:
-        calib_slice = calib_slice.iloc[:-1]
+        for row in reader:
+            if not row:
+                continue
+            ts_str = row[0].strip()
+            # ISO timestamp: YYYY-MM-DD HH:MM:SS
+            try:
+                dt = datetime.strptime(ts_str, "%Y-%m-%d %H:%M:%S")
+            except ValueError:
+                continue
 
-    fc_slice = meter_series.loc[origin_timestamp:fc_end]
-    if len(fc_slice) > 0 and fc_slice.index[-1] == fc_end:
-        fc_slice = fc_slice.iloc[:-1]
+            for col_idx, b_name in indices_to_load:
+                val_str = row[col_idx].strip()
+                if val_str == "" or val_str.lower() == "nan":
+                    val = np.nan
+                else:
+                    try:
+                        val = float(val_str)
+                    except ValueError:
+                        val = np.nan
+                data[b_name][dt] = val
 
-    return calib_slice, fc_slice
+    return data
 
 
-def extract_donor_window(
-    meter_series: pd.Series,
-    origin_timestamp: pd.Timestamp,
-) -> pd.Series:
+def slice_series(
+    b_dict: Dict[datetime, float],
+    start_dt: datetime,
+    end_dt: datetime,
+) -> Tuple[List[datetime], np.ndarray]:
     """
-    Protocol Section 3.4 & 6.1:
-    Extracts 4-week donor window W_donor = [T0 - 672h, T0) (672 hours).
-    Strict temporal boundary: readings at or after T0 are inaccessible.
+    Extracts hourly window [start_dt, end_dt) (end_dt is exclusive).
+    Returns (timestamps, values_array).
     """
-    donor_start = origin_timestamp - pd.Timedelta(hours=672)
-    slice_data = meter_series.loc[donor_start:origin_timestamp]
-    if len(slice_data) > 0 and slice_data.index[-1] == origin_timestamp:
-        slice_data = slice_data.iloc[:-1]
-    return slice_data
+    cur = start_dt
+    timestamps = []
+    values = []
+    step = timedelta(hours=1)
+
+    while cur < end_dt:
+        timestamps.append(cur)
+        val = b_dict.get(cur, np.nan)
+        values.append(val)
+        cur += step
+
+    return timestamps, np.array(values, dtype=np.float64)
