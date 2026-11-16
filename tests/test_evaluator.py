@@ -113,10 +113,16 @@ class TestMultiplicityCorrections(unittest.TestCase):
 
         self.assertEqual(len(bonf), 16)
         self.assertEqual(len(bh), 16)
+        # Bonferroni: min(p * M, 1.0) = min(0.01 * 16, 1.0) = 0.16
         for key in bonf:
             self.assertTrue(np.isclose(bonf[key], 0.16))
+        # BH step-up: when all M p-values are equal (p_i = p for all i),
+        # each rank r satisfies p_r = p, threshold = r/M * alpha.
+        # The adjusted BH p = p * M / rank. For tied values, the largest
+        # rank r=M gives adjusted = p * M / M = p = 0.01.
+        # All lower ranks get min(adj, next_adj) = 0.01 by isotonic step.
         for key in bh:
-            self.assertTrue(np.isclose(bh[key], 0.16))
+            self.assertTrue(np.isclose(bh[key], 0.01))
 
     def test_unavailable_test_placeholder(self):
         raw_pvals = {}
