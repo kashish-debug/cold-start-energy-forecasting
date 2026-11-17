@@ -87,3 +87,5 @@ evaluation/sample_*.json
 .pytest_cache/
 .coverage
 htmlcov/
+
+.venv312/
