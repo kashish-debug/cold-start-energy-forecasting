@@ -56,6 +56,15 @@ ehthumbs.db
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 
+# Archive, backup & temporary files
+*.zip
+*.tar.gz
+*.tar
+*.gz
+*.bak
+*.tmp
+project_handover_backup.zip
+
 # Raw dataset files and large local data files under data/raw/ by default
 data/raw/
 data/processed/
