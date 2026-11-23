@@ -6,3 +6,4 @@ seaborn
 scikit-learn
 streamlit
 plotly
+pyarrow>=17.0.0,<18.0.0

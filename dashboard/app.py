@@ -121,6 +121,14 @@ def get_available_buildings_for_condition(season: str, history_days: int) -> lis
     return sorted(list(b_ids))
 
 
+def show_table(df: pd.DataFrame):
+    """Render dataframe with automatic fallback to st.table if pyarrow serialization fails."""
+    try:
+        st.dataframe(df, use_container_width=True)
+    except Exception:
+        st.table(df)
+
+
 # -----------------------------------------------------------------------------
 # Main Evaluation Views
 # -----------------------------------------------------------------------------
@@ -136,7 +144,7 @@ tab_metrics, tab_inference, tab_predictions, tab_visualizations = st.tabs(
 with tab_metrics:
     st.subheader("Model A vs. Model B Performance Across Calibration Lengths")
     if metrics_df is not None and not metrics_df.empty:
-        st.dataframe(metrics_df, use_container_width=True)
+        show_table(metrics_df)
 
         selected_season = st.selectbox("Filter by Season", metrics_df["season"].unique())
         season_df = metrics_df[metrics_df["season"] == selected_season]
@@ -156,7 +164,7 @@ with tab_metrics:
         season_df["mae_reduction_pct"] = (
             100.0 * (season_df["model_a_median_mae"] - season_df["model_b_median_mae"]) / season_df["model_a_median_mae"]
         )
-        st.dataframe(
+        show_table(
             season_df[["history_days", "model_a_median_mae", "model_b_median_mae", "mae_reduction_pct"]].rename(
                 columns={
                     "history_days": "Calibration Window (Days)",
@@ -164,8 +172,7 @@ with tab_metrics:
                     "model_b_median_mae": "Model B Median MAE (kWh)",
                     "mae_reduction_pct": "Model B Error Reduction (%)",
                 }
-            ),
-            use_container_width=True,
+            )
         )
     else:
         st.warning(
@@ -190,7 +197,7 @@ with tab_inference:
         styled_df = metrics_df[inf_cols].copy()
         styled_df["Significance (FDR q<0.05)"] = styled_df["p_bh"].apply(lambda p: "✅ Statistically Significant" if p < 0.05 else "❌ Not Significant")
         styled_df["Significance (Bonferroni)"] = styled_df["p_bonf"].apply(lambda p: "✅ Statistically Significant" if p < 0.05 else "❌ Not Significant")
-        st.dataframe(styled_df, use_container_width=True)
+        show_table(styled_df)
 
         st.markdown("### Key Inference Takeaways:")
         st.markdown(
