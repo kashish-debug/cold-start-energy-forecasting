@@ -82,6 +82,9 @@ st.success(
 # -----------------------------------------------------------------------------
 METRICS_PATH = Path("evaluation/metrics.csv")
 PREDICTIONS_PATH = Path("evaluation/predictions.csv")
+if not PREDICTIONS_PATH.exists() and Path("evaluation/sample_predictions.csv").exists():
+    PREDICTIONS_PATH = Path("evaluation/sample_predictions.csv")
+
 ROSTER_PATH = Path("evaluation/building_roster_eligibility.csv")
 REPORT_PATH = Path("documentation/academic_research_report.md")
 FIGURES_DIR = Path("visualizations")
@@ -89,6 +92,7 @@ FIGURES_DIR = Path("visualizations")
 METADATA_PATHS = [
     Path("data/full/metadata.csv"),
     Path("data/metadata.csv"),
+    Path("data/sample/metadata.csv"),
 ]
 
 metrics_df: pd.DataFrame | None = None
@@ -338,6 +342,8 @@ with tab_inference:
 with tab_predictions:
     st.subheader("Interactive Target Building Forecast Profiler (168-Hour Horizon)")
     if PREDICTIONS_PATH.exists():
+        if "sample" in PREDICTIONS_PATH.name:
+            st.info("ℹ️ **Member Sync Mode:** Loaded predictions from git-tracked evaluation dataset.")
         fc_col1, fc_col2, fc_col3 = st.columns(3)
         with fc_col1:
             sel_season = st.selectbox("Season", ["Summer 2016", "Autumn 2016", "Winter 2017", "Spring 2017"])
