@@ -1,9 +1,0 @@
-numpy==1.26.4
-scipy==1.11.4
-pandas
-matplotlib
-seaborn
-scikit-learn
-streamlit
-plotly
-pyarrow>=17.0.0,<18.0.0
