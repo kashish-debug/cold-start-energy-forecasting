@@ -89,3 +89,9 @@ evaluation/sample_*.json
 htmlcov/
 
 .venv312/
+
+# Large generated prediction file (>100MB limit on GitHub)
+evaluation/predictions.csv
+
+# Temporary backups
+*.backup_*
