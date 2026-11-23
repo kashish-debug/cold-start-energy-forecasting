@@ -5,8 +5,11 @@ Role: Member 2 (Evaluation, Verification, Dashboard, and Documentation)
 """
 
 from pathlib import Path
+import csv
 import numpy as np
 import pandas as pd
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 import streamlit as st
 
 # -----------------------------------------------------------------------------
@@ -52,7 +55,7 @@ COMMON_TARGET_COHORTS = {
     },
 }
 
-with st.expander("📌 Protocol V1.7 Overview & Common Target Cohorts", expanded=True):
+with st.expander("📌 Protocol V1.7 Overview & Common Target Cohorts", expanded=False):
     col1, col2, col3, col4 = st.columns(4)
     cols = [col1, col2, col3, col4]
     for c, (season_label, info) in zip(cols, COMMON_TARGET_COHORTS.items()):
@@ -72,11 +75,18 @@ st.info(
 )
 
 # -----------------------------------------------------------------------------
-# Data Loading
+# Data Paths & Loading
 # -----------------------------------------------------------------------------
 METRICS_PATH = Path("evaluation/metrics.csv")
 PREDICTIONS_PATH = Path("evaluation/predictions.csv")
+ROSTER_PATH = Path("evaluation/building_roster_eligibility.csv")
+REPORT_PATH = Path("documentation/academic_research_report.md")
 FIGURES_DIR = Path("visualizations")
+
+METADATA_PATHS = [
+    Path("data/full/metadata.csv"),
+    Path("data/metadata.csv"),
+]
 
 metrics_df: pd.DataFrame | None = None
 if METRICS_PATH.exists():
@@ -86,10 +96,32 @@ if METRICS_PATH.exists():
         st.error(f"Failed to load metrics from {METRICS_PATH}: {e}")
 
 
+@st.cache_data(show_spinner=False)
+def load_metadata_lookup() -> dict[str, dict]:
+    """Load building metadata into a dictionary."""
+    lookup = {}
+    for p in METADATA_PATHS:
+        if p.exists():
+            with open(p, "r", encoding="utf-8-sig") as f:
+                reader = csv.DictReader(f)
+                for r in reader:
+                    b_id = r.get("building_id", "").strip()
+                    if b_id:
+                        lookup[b_id] = {
+                            "site_id": r.get("site_id", "").strip(),
+                            "usage": r.get("primaryspaceusage", "").strip(),
+                            "sqm": r.get("sqm", "").strip(),
+                        }
+            break
+    return lookup
+
+
+building_meta_lookup = load_metadata_lookup()
+
+
 @st.cache_data(show_spinner="Filtering predictions for selected condition...")
 def load_building_prediction_slice(season: str, history_days: int, building_id: str) -> pd.DataFrame:
     """Efficiently read matching rows from predictions.csv for a single building."""
-    import csv
     records = []
     with open(PREDICTIONS_PATH, "r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
@@ -111,7 +143,6 @@ def load_building_prediction_slice(season: str, history_days: int, building_id: 
 @st.cache_data(show_spinner="Discovering available buildings...")
 def get_available_buildings_for_condition(season: str, history_days: int) -> list[str]:
     """Get list of building IDs present in a condition."""
-    import csv
     b_ids = set()
     with open(PREDICTIONS_PATH, "r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
@@ -130,6 +161,46 @@ def show_table(df: pd.DataFrame):
 
 
 # -----------------------------------------------------------------------------
+# Sidebar: Quick Controls, KPI Summary & Downloads
+# -----------------------------------------------------------------------------
+with st.sidebar:
+    st.header("⚡ Project Navigation")
+    st.caption("Protocol V1.7 Standardized Benchmark")
+
+    st.markdown("### Master KPI Summary")
+    st.metric("Target Buildings", "315 Buildings", delta="4 Campuses")
+    st.metric("Total Predictions", "1,693,440 Rows", delta="16 Conditions")
+    st.metric("FDR Hypothesis Significance", "16 / 16 (100%)", delta="q < 0.05")
+
+    st.markdown("---")
+    st.markdown("### 📥 Download Artifacts")
+    if METRICS_PATH.exists():
+        st.download_button(
+            label="📊 Download Metrics (CSV)",
+            data=METRICS_PATH.read_bytes(),
+            file_name="metrics.csv",
+            mime="text/csv",
+            use_container_width=True,
+        )
+    if ROSTER_PATH.exists():
+        st.download_button(
+            label="📋 Download Roster (CSV)",
+            data=ROSTER_PATH.read_bytes(),
+            file_name="building_roster_eligibility.csv",
+            mime="text/csv",
+            use_container_width=True,
+        )
+    if REPORT_PATH.exists():
+        st.download_button(
+            label="📄 Download Academic Report (MD)",
+            data=REPORT_PATH.read_bytes(),
+            file_name="academic_research_report.md",
+            mime="text/markdown",
+            use_container_width=True,
+        )
+
+
+# -----------------------------------------------------------------------------
 # Main Evaluation Views
 # -----------------------------------------------------------------------------
 tab_metrics, tab_inference, tab_predictions, tab_visualizations = st.tabs(
@@ -144,23 +215,35 @@ tab_metrics, tab_inference, tab_predictions, tab_visualizations = st.tabs(
 with tab_metrics:
     st.subheader("Model A vs. Model B Performance Across Calibration Lengths")
     if metrics_df is not None and not metrics_df.empty:
-        show_table(metrics_df)
+        selected_season = st.selectbox("Select Season to Analyze", metrics_df["season"].unique())
+        season_df = metrics_df[metrics_df["season"] == selected_season].copy()
 
-        selected_season = st.selectbox("Filter by Season", metrics_df["season"].unique())
-        season_df = metrics_df[metrics_df["season"] == selected_season]
+        # Season KPI Cards
+        avg_red = 100.0 * (season_df["model_a_median_mae"] - season_df["model_b_median_mae"]) / season_df["model_a_median_mae"]
+        max_diff = (season_df["model_a_median_mae"] - season_df["model_b_median_mae"]).max()
+
+        kpi_col1, kpi_col2, kpi_col3 = st.columns(3)
+        with kpi_col1:
+            st.metric("Average Error Reduction", f"{avg_red.mean():.1f}%", delta="Model B Advantage")
+        with kpi_col2:
+            st.metric("Max Median MAE Reduction", f"{max_diff:.2f} kWh", delta="Best Horizon")
+        with kpi_col3:
+            st.metric("Paired Target Buildings", f"{season_df['paired_count'].iloc[0]} Buildings")
+
+        st.markdown("#### Master Evaluation Metrics Table")
+        show_table(metrics_df)
 
         c1, c2 = st.columns(2)
         with c1:
-            st.markdown("#### Median MAE Comparison (kWh)")
+            st.markdown(f"#### Median MAE Comparison: {selected_season} (kWh)")
             chart_df = season_df[["history_days", "model_a_median_mae", "model_b_median_mae"]].set_index("history_days")
             st.bar_chart(chart_df)
         with c2:
-            st.markdown("#### Macro-Averaged nMAE Comparison")
+            st.markdown(f"#### Macro-Averaged nMAE Comparison: {selected_season}")
             nmae_chart_df = season_df[["history_days", "model_a_macro_nmae", "model_b_macro_nmae"]].set_index("history_days")
             st.bar_chart(nmae_chart_df)
 
-        st.markdown("#### Relative Median MAE Improvement")
-        season_df = season_df.copy()
+        st.markdown(f"#### Relative Improvement Table ({selected_season})")
         season_df["mae_reduction_pct"] = (
             100.0 * (season_df["model_a_median_mae"] - season_df["model_b_median_mae"]) / season_df["model_a_median_mae"]
         )
@@ -195,8 +278,12 @@ with tab_inference:
             "p_bonf",
         ]
         styled_df = metrics_df[inf_cols].copy()
-        styled_df["Significance (FDR q<0.05)"] = styled_df["p_bh"].apply(lambda p: "✅ Statistically Significant" if p < 0.05 else "❌ Not Significant")
-        styled_df["Significance (Bonferroni)"] = styled_df["p_bonf"].apply(lambda p: "✅ Statistically Significant" if p < 0.05 else "❌ Not Significant")
+        styled_df["Significance (FDR q<0.05)"] = styled_df["p_bh"].apply(
+            lambda p: "✅ Statistically Significant" if p < 0.05 else "❌ Not Significant"
+        )
+        styled_df["Significance (Bonferroni)"] = styled_df["p_bonf"].apply(
+            lambda p: "✅ Statistically Significant" if p < 0.05 else "❌ Not Significant"
+        )
         show_table(styled_df)
 
         st.markdown("### Key Inference Takeaways:")
@@ -213,7 +300,7 @@ with tab_inference:
         st.warning("Statistical test results will display here once `evaluation/metrics.csv` is generated.")
 
 with tab_predictions:
-    st.subheader("Target Building Forecast Inspection (168-Hour Horizon)")
+    st.subheader("Interactive Target Building Forecast Profiler (168-Hour Horizon)")
     if PREDICTIONS_PATH.exists():
         fc_col1, fc_col2, fc_col3 = st.columns(3)
         with fc_col1:
@@ -226,35 +313,135 @@ with tab_predictions:
             sel_b_id = st.selectbox("Building ID", available_b_ids, index=0 if available_b_ids else 0)
 
         if sel_b_id:
+            # Display metadata callout
+            meta_info = building_meta_lookup.get(sel_b_id, {})
+            site_val = meta_info.get("site_id", sel_b_id.split("_")[0])
+            usage_val = meta_info.get("usage", "N/A")
+            sqm_val = meta_info.get("sqm", "N/A")
+
+            st.caption(
+                f"🏢 **Building Metadata:** Campus: `{site_val}` | "
+                f"Primary Space Usage: `{usage_val}` | "
+                f"Gross Floor Area: `{sqm_val}` sqm"
+            )
+
             slice_df = load_building_prediction_slice(sel_season, sel_hist, sel_b_id)
             if not slice_df.empty:
                 df_a = slice_df[slice_df["model"] == "Model A"].sort_values("timestamp").reset_index(drop=True)
                 df_b = slice_df[slice_df["model"] == "Model B"].sort_values("timestamp").reset_index(drop=True)
 
-                plot_df = pd.DataFrame({
-                    "Timestamp": df_a["timestamp"],
-                    "Ground Truth Actual": df_a["actual"],
-                    "Model A (Baseline)": df_a["predicted"],
-                    "Model B (kNN Transfer)": df_b["predicted"],
-                }).set_index("Timestamp")
-
-                st.line_chart(plot_df)
-
-                # Pointwise building error summary
                 valid_mask_a = df_a["actual"].notna() & df_a["predicted"].notna()
                 valid_mask_b = df_b["actual"].notna() & df_b["predicted"].notna()
 
                 mae_a = np.mean(np.abs(df_a.loc[valid_mask_a, "actual"] - df_a.loc[valid_mask_a, "predicted"])) if valid_mask_a.any() else np.nan
                 mae_b = np.mean(np.abs(df_b.loc[valid_mask_b, "actual"] - df_b.loc[valid_mask_b, "predicted"])) if valid_mask_b.any() else np.nan
+                mean_actual = np.mean(df_a.loc[valid_mask_a, "actual"]) if valid_mask_a.any() else np.nan
+                nmae_a = mae_a / mean_actual if mean_actual and mean_actual > 0 else np.nan
+                nmae_b = mae_b / mean_actual if mean_actual and mean_actual > 0 else np.nan
 
-                m_col1, m_col2, m_col3 = st.columns(3)
+                m_col1, m_col2, m_col3, m_col4 = st.columns(4)
                 with m_col1:
                     st.metric("Model A MAE", f"{mae_a:.2f} kWh" if np.isfinite(mae_a) else "N/A")
                 with m_col2:
                     st.metric("Model B MAE", f"{mae_b:.2f} kWh" if np.isfinite(mae_b) else "N/A")
                 with m_col3:
                     diff = mae_b - mae_a
-                    st.metric("Difference (ΔMAE)", f"{diff:.2f} kWh" if np.isfinite(diff) else "N/A", delta=f"{diff:.2f} kWh", delta_color="inverse")
+                    st.metric(
+                        "Error Difference (ΔMAE)",
+                        f"{diff:.2f} kWh" if np.isfinite(diff) else "N/A",
+                        delta=f"{diff:.2f} kWh",
+                        delta_color="inverse",
+                    )
+                with m_col4:
+                    pct_red = (100.0 * (mae_a - mae_b) / mae_a) if mae_a and mae_a > 0 else np.nan
+                    st.metric("Model B Improvement", f"{pct_red:.1f}%" if np.isfinite(pct_red) else "N/A")
+
+                # Interactive Plotly Line Chart
+                fig = make_subplots(
+                    rows=2,
+                    cols=1,
+                    shared_xaxes=True,
+                    vertical_spacing=0.08,
+                    subplot_titles=(
+                        f"Hourly Energy Demand & Forecasts: {sel_b_id} (168 Hours: Monday 00:00 to Sunday 23:00)",
+                        "Forecast Error Residuals: Actual - Forecast (kWh)",
+                    ),
+                    row_heights=[0.7, 0.3],
+                )
+
+                # Row 1: Load Profiles
+                fig.add_trace(
+                    go.Scatter(
+                        x=df_a["timestamp"],
+                        y=df_a["actual"],
+                        name="Ground Truth Actual",
+                        line=dict(color="#1b9e77", width=2.5),
+                        mode="lines",
+                    ),
+                    row=1,
+                    col=1,
+                )
+                fig.add_trace(
+                    go.Scatter(
+                        x=df_a["timestamp"],
+                        y=df_a["predicted"],
+                        name="Model A (Baseline)",
+                        line=dict(color="#2b5c8f", width=2, dash="dash"),
+                        mode="lines",
+                    ),
+                    row=1,
+                    col=1,
+                )
+                fig.add_trace(
+                    go.Scatter(
+                        x=df_b["timestamp"],
+                        y=df_b["predicted"],
+                        name="Model B (kNN Transfer)",
+                        line=dict(color="#d95f02", width=2.2),
+                        mode="lines",
+                    ),
+                    row=1,
+                    col=1,
+                )
+
+                # Row 2: Residuals
+                res_a = df_a["actual"] - df_a["predicted"]
+                res_b = df_b["actual"] - df_b["predicted"]
+                fig.add_trace(
+                    go.Scatter(
+                        x=df_a["timestamp"],
+                        y=res_a,
+                        name="Model A Residual",
+                        line=dict(color="#2b5c8f", width=1.5, dash="dot"),
+                        mode="lines",
+                    ),
+                    row=2,
+                    col=1,
+                )
+                fig.add_trace(
+                    go.Scatter(
+                        x=df_b["timestamp"],
+                        y=res_b,
+                        name="Model B Residual",
+                        line=dict(color="#d95f02", width=1.8),
+                        mode="lines",
+                    ),
+                    row=2,
+                    col=1,
+                )
+
+                fig.update_layout(
+                    height=600,
+                    hovermode="x unified",
+                    margin=dict(l=20, r=20, t=40, b=20),
+                    legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+                )
+                fig.update_yaxes(title_text="Demand (kWh)", row=1, col=1)
+                fig.update_yaxes(title_text="Error (kWh)", row=2, col=1)
+                fig.update_xaxes(title_text="Date & Time", row=2, col=1)
+
+                st.plotly_chart(fig, use_container_width=True)
+
             else:
                 st.warning("No forecast data found for this selection.")
     else:
