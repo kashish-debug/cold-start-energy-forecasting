@@ -456,6 +456,7 @@ def evaluate_statistical_tests(
         bm_map[(s_n, r["history_days"], r["model"], r["building_id"])] = r
 
     # Group raw records by (season, history_days, building_id) -> model -> (actuals, preds)
+    # Use canonical normalized season key (s_norm) strictly once to prevent duplicate accumulation
     raw_by_bldg = defaultdict(lambda: defaultdict(lambda: {"actuals": [], "preds": []}))
     for r in records:
         s_norm = SEASON_MAP.get(r["season"], r["season"])
@@ -464,8 +465,6 @@ def evaluate_statistical_tests(
         m = r["model"]
         raw_by_bldg[(s_norm, h, b)][m]["actuals"].append(r["actual"])
         raw_by_bldg[(s_norm, h, b)][m]["preds"].append(r["predicted"])
-        raw_by_bldg[(r["season"], h, b)][m]["actuals"].append(r["actual"])
-        raw_by_bldg[(r["season"], h, b)][m]["preds"].append(r["predicted"])
 
     condition_pvalues: Dict[Tuple[str, int], float] = {}
     condition_stats: Dict[Tuple[str, int], Dict] = {}

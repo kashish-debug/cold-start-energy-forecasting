@@ -256,6 +256,87 @@ class TestStatisticalInferenceAndPairedMasks(unittest.TestCase):
             self.assertEqual(list(row.keys()), STATISTICAL_TESTS_COLUMNS)
 
 
+    def test_exact_zero_difference_wilcoxon_handling(self):
+        """
+        Verifies that exact zero paired differences are handled strictly per protocol:
+        - When a building has identical Model A and Model B predictions (zero difference),
+          it must remain exactly 0.0 and be excluded from Wilcoxon non-zero ranks (zero_method='wilcox').
+        """
+        records = []
+        for hour in range(168):
+            ts = f"2016-10-17 {hour:02d}:00:00"
+            act = 50.0
+            # Building 1: Identical predictions (diff = 0.0)
+            for m in ["Model A", "Model B"]:
+                records.append({
+                    "season": "Autumn_2016",
+                    "forecast_start": "2016-10-17 00:00:00",
+                    "building_id": "B_Zero_Diff",
+                    "site_id": "Robin",
+                    "history_days": 1,
+                    "model": m,
+                    "timestamp": ts,
+                    "actual": act,
+                    "predicted": act + 10.0,
+                })
+            # Building 2: Model B better by 5.0 (diff = -5.0)
+            records.append({
+                "season": "Autumn_2016",
+                "forecast_start": "2016-10-17 00:00:00",
+                "building_id": "B_NonZero_1",
+                "site_id": "Robin",
+                "history_days": 1,
+                "model": "Model A",
+                "timestamp": ts,
+                "actual": act,
+                "predicted": act + 10.0,
+            })
+            records.append({
+                "season": "Autumn_2016",
+                "forecast_start": "2016-10-17 00:00:00",
+                "building_id": "B_NonZero_1",
+                "site_id": "Robin",
+                "history_days": 1,
+                "model": "Model B",
+                "timestamp": ts,
+                "actual": act,
+                "predicted": act + 5.0,
+            })
+
+        stat_rows, _ = evaluate_statistical_tests(records)
+        r = [row for row in stat_rows if row["season"] == "Autumn_2016" and row["history_days"] == 1][0]
+        self.assertEqual(r["n_paired"], 2)
+        # Wilcoxon on [-5.0] discarding 0.0 -> W = 0.0 (sum of positive ranks is 0)
+        self.assertEqual(r["wilcoxon_stat"], 0.0)
+
+    def test_raw_by_bldg_no_duplicate_accumulation(self):
+        """
+        Verifies that evaluator does not double-accumulate prediction hours when passed
+        canonical season names with underscores (e.g. Autumn_2016).
+        """
+        records = []
+        for hour in range(168):
+            ts = f"2016-10-17 {hour:02d}:00:00"
+            for m in ["Model A", "Model B"]:
+                records.append({
+                    "season": "Autumn_2016",
+                    "forecast_start": "2016-10-17 00:00:00",
+                    "building_id": "B_Acc_Test",
+                    "site_id": "Panther",
+                    "history_days": 1,
+                    "model": m,
+                    "timestamp": ts,
+                    "actual": 100.0,
+                    "predicted": 105.0 if m == "Model A" else 102.0,
+                })
+        # Evaluator should process exactly 168 hours, not 336
+        stat_rows, _ = evaluate_statistical_tests(records)
+        r = [row for row in stat_rows if row["season"] == "Autumn_2016" and row["history_days"] == 1][0]
+        self.assertAlmostEqual(r["mean_mae_model_a"], 5.0)
+        self.assertAlmostEqual(r["mean_mae_model_b"], 2.0)
+        self.assertAlmostEqual(r["median_paired_diff"], -3.0)
+
+
 class TestRosterSchemaAndIntegrity(unittest.TestCase):
     def test_roster_columns(self):
         """Verifies 18-column schema of building eligibility roster."""

@@ -121,19 +121,19 @@ To avoid sample composition shifts and ensure statistical validity across histor
 > **PRE-REGISTRATION INTEGRITY & OPERATIONAL STATUS NOTICE:**
 >
 > 1. **Authorized Benchmark (Protocol Version 1.7):**  
->    Consolidated Experimental Protocol Version 1.7 (`project_handover/01_protocol/consolidated_experimental_protocol_v1.7.md`, SHA-256: `1e3c23ed...`) represents the sole frozen, authorized experimental benchmark.
+>    Consolidated Experimental Protocol Version 1.7 (`documentation/consolidated_experimental_protocol_v1.7.md`, SHA-256: `62b5e03fc10cfcdf771709abfb7dd91505ef51c26a6eead2055c64aa391fc929`) represents the sole frozen, jointly ratified experimental benchmark.
 > 2. **Proposed Addendum (Protocol Version 1.8 Draft):**  
->    Protocol Version 1.8 Draft (`project_handover/01_protocol/consolidated_experimental_protocol_v1.8_DRAFT.md`, SHA-256: `dcfb341a...`) introduces proposed schema formalizations (18-column roster, 9-column predictions, 12-column metrics, 18-column statistical tests) and retained-`NaN` output invariants. It remains a **PROPOSED DRAFT** pending joint written partner ratification. V1.8 specifications are not active requirements for V1.7 execution.
+>    Protocol Version 1.8 Draft (`project_handover/01_protocol/consolidated_experimental_protocol_v1.8_DRAFT.md`, SHA-256: `58069087d4d1e351589574f49725410c0301bcd137c572b5c5f5fe07c37f9641`) introduces proposed schema formalizations (18-column roster, 9-column predictions, 12-column building metrics, 18-column statistical tests) and retained-`NaN` output invariants. It remains an **UNRATIFIED DRAFT** pending formal joint sign-off by Member 2 (`DEC-REC-20261124-01`).
 > 3. **Codebase Implementation & Verification Status:**  
->    Source code (`src/`), evaluation pipelines (`evaluation/`), and unit test suites (`tests/`) are present in the integration worktree and have undergone targeted verification. Some implementation corrections remain unstaged, and the new loader test file remains untracked. The Git merge and final staging are still pending. Three protocol alignment corrections were applied to resolve V1.7 defects:
+>    Source code (`src/`), evaluation pipelines (`evaluation/`), and unit test suites (`tests/`) are present and verified in this integration worktree:
 >    - Implemented universal seasonal Common Target Cohort pre-filtering in `src/pipeline.py` and `evaluation/verify_roster.py`.
 >    - Reconciled `DONOR_SITES` in `src/data/loader.py` to restore campus `Mouse` ($N=7$) and remove phantom site `Tiger`.
->    - Added missing `import sys` in `src/pipeline.py` for clean CLI error exits.
->    - All **35 unit tests** across `test_models.py`, `test_evaluator.py`, and `test_loader.py` pass without error.
-> 4. **Git Merge in Progress:**  
->    The Git integration merge of `origin/main` into local handover history remains actively in progress within this isolated worktree (`--no-commit`, pending review of `README.md`). The merge has not been finalized, committed, or pushed to `main`.
-> 5. **Full Forecasting Experiment Has NOT Been Run:**  
->    The full end-to-end forecasting pipeline, production prediction matrix, and final statistical benchmark metrics have **not** been executed. No production forecasting artifacts or final empirical results exist or have been validated. Locking protocol specifications and test suites prior to execution is required to preserve pre-registration integrity against post-hoc tuning.
+>    - Corrected duplicate-accumulation defect in `evaluation/evaluator.py` so exact-zero paired differences are preserved and dropped under `zero_method='wilcox'`.
+>    - All **46 unit and contract tests** across `tests/test_loader.py`, `tests/test_models.py`, `tests/test_evaluator.py`, and `tests/test_v18_contract.py` pass without error.
+> 4. **Experimental Execution & Reconciled Findings:**  
+>    The full 16-condition experiment has been executed and independently reconciled (256/256 statistical metric comparisons verified to `< 1e-10`):
+>    - **921** eligible building-season pairs (`9` electricity target buildings ineligible across all 4 seasons; `7,368` supplementary `VALID` building-level metric rows).
+>    - **16 / 16** conditions show lower median MAE for Model B, **16 / 16** bootstrap 95% CIs exclude zero, **16 / 16** achieve Benjamini-Hochberg FDR significance ($p_{\text{bh}} < 0.05$), and **12 / 16** achieve Bonferroni significance ($p_{\text{bonf}} < 0.05$).
 
 ---
 
@@ -221,9 +221,9 @@ pip install -r requirements.txt
 ```
 
 ### Running the Unit Test Suite
-To execute the complete 35-test unit suite across models, evaluator, and data loader:
+To execute the complete 46-test unit and contract suite across models, evaluator, data loader, and V1.8 contracts:
 ```bash
-python -m unittest tests.test_loader tests.test_models tests.test_evaluator -v
+python -m unittest discover -s tests -v
 ```
 
 ### Operational Pipeline Commands (Dry-Run / Production Execution)
@@ -231,17 +231,17 @@ When dataset files are placed in `data/` (`electricity_cleaned.csv` and `metadat
 
 - **Target Building Cohort Eligibility Roster Generation:**
   ```bash
-  python -m evaluation.verify_roster --electricity data/electricity_cleaned.csv --metadata data/metadata.csv --output evaluation/building_roster_eligibility.csv
+  python -m evaluation.verify_roster --electricity data/electricity_cleaned.csv --metadata data/metadata.csv --output artifacts/eligibility/building_eligibility_roster.csv
   ```
 
 - **Forecasting Pipeline Execution:**
   ```bash
-  python -m src.pipeline --electricity data/electricity_cleaned.csv --metadata data/metadata.csv --predictions evaluation/predictions.csv --metrics evaluation/metrics.csv
+  python -m src.pipeline --electricity data/electricity_cleaned.csv --metadata data/metadata.csv --predictions outputs/predictions/predictions.csv --building-metrics outputs/metrics/metrics.csv --statistical-tests outputs/metrics/statistical_tests.csv --roster artifacts/eligibility/building_eligibility_roster.csv --legacy-metrics evaluation/metrics.csv
   ```
 
 - **Independent Evaluation Engine Execution:**
   ```bash
-  python -m evaluation.evaluator --predictions evaluation/predictions.csv --output evaluation/metrics.csv
+  python -m evaluation.evaluator --predictions outputs/predictions/predictions.csv --building-metrics outputs/metrics/metrics.csv --statistical-tests outputs/metrics/statistical_tests.csv --output evaluation/metrics.csv
   ```
 
 - **Interactive Evaluation Dashboard:**
