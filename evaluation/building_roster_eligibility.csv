@@ -1,0 +1,1261 @@
+building_id,site_id,season,forecast_origin,cal24_valid_count,cal24_pass,cal72_valid_count,cal72_pass,cal168_valid_count,cal168_pass,cal336_valid_count,cal336_pass,cal_all_pass,fc168_valid_count,fc168_pass,cohort_pass,exclusion_reason,primaryspaceusage
+Panther_education_Rosalie,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Misty,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Mattie,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Diann,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Gina,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Tina,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Russell,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Vincent,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Shelton,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Karla,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_assembly_Denice,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_education_Sophia,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Willa,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Annetta,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Aurora,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Graham,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Karri,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Valarie,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Hugh,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Larry,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Mohammad,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Jeane,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Jonathan,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Genevieve,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Alecia,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Jesus,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Catherine,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Awilda,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Garth,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Quintin,Panther,Summer_2016,2016-07-18 00:00:00,2,False,2,False,2,False,2,False,False,2,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Panther_education_Teofila,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Ivan,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Shauna,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Panther_lodging_Hattie,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Jana,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Teresita,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Cornelia,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Tracie,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Lois,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Taryn,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_assembly_David,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_office_Kristen,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_other_Lucina,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_retail_Kristina,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Rachel,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Gilbert,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Lester,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Felix,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_other_Tyrone,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_lodging_Myrtle,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_other_Bettie,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_parking_Asia,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_education_Edna,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Otto,Panther,Summer_2016,2016-07-18 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Office
+Panther_education_Violet,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Christian,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Alita,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Edison,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Sonja,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_assembly_Pamella,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_education_Neal,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Blaine,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Floyd,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Jorge,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Edmond,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Kaitlin,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Fausto,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Janice,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_parking_Charlene,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Jody,Panther,Summer_2016,2016-07-18 00:00:00,23,True,69,True,164,True,320,True,True,164,True,True,NONE,Parking
+Panther_parking_Mellissa,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Stanley,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,163,True,True,NONE,Parking
+Panther_parking_Adela,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Lorriane,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Alaina,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_education_Zelda,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Jerome,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Anastasia,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Enriqueta,Panther,Summer_2016,2016-07-18 00:00:00,23,True,71,True,166,True,333,True,True,168,True,True,NONE,Education
+Panther_office_Lauretta,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Patti,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_other_Bethel,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_office_Brent,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_other_Lula,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_office_Hannah,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Else,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Janis,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_assembly_Carrol,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_assembly_Gwyneth,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_retail_Romeo,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_lodging_Gale,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Emily,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Lavinia,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Clementine,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Scarlett,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Kara,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Kirk,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Cora,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Marisol,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Danica,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Dianna,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Antonette,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Christin,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Cleopatra,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Panther_office_Ruthie,Panther,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_education_Kiera,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Della,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Lashandra,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Megan,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Mercedes,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Audrea,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Derrick,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Karyl,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Madeline,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Leslie,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_So,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Jasper,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Cecilia,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Julius,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Margarito,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Zenia,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Derick,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Terrance,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Kristopher,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Billi,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Takako,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Lizbeth,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_lodging_Donna,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Renea,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Elmer,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Dorthy,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Janie,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Celia,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Oliva,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Pricilla,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Phillip,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Armand,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_assembly_Colleen,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Robin_public_Carolina,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Public services
+Robin_public_Cami,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Public services
+Robin_office_Shirlene,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Gayle,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Dina,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Victor,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Lindsay,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Adolph,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Saul,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Donald,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Wai,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Zelma,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Antonina,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Serena,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Soledad,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Robin_office_Erma,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Addie,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Maryann,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Sammie,Robin,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_office_Lilla,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Office
+Bull_lodging_Caren,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_education_Clarice,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_office_Hilton,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Office
+Bull_lodging_Leonard,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_education_Roseann,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Brenda,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_assembly_Nick,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_education_Brady,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Antonia,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Dakota,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_lodging_Terence,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Lodging/residential
+Bull_education_Annette,Bull,Summer_2016,2016-07-18 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bull_lodging_Perry,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_assembly_Vanessa,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_education_Lydia,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Education
+Bull_education_Kristal,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Bryon,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_services_Juanita,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Services
+Bull_education_Reynaldo,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Reina,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Sebastian,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Miquel,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Summer,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_public_Jefferson,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Public services
+Bull_education_Pamela,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Fabiola,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Miranda,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Shona,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Carl,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Jeffery,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Education
+Bull_lodging_Lettie,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_lodging_Carie,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_assembly_Brandon,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_education_Mario,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_assembly_Katia,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_office_Myron,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Office
+Bull_education_Krista,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Venita,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_assembly_Beau,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_education_Brain,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Nichole,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Pablo,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Arthur,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Elva,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Brandi,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Magaret,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_assembly_Lance,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_education_Genie,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Geneva,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_assembly_Nathanial,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,167,True,305,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_education_Patrina,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Lyn,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_lodging_Travis,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Lodging/residential
+Bull_education_Kendra,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Clarita,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Education
+Bull_office_Nicolas,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Office
+Bull_education_Roland,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_lodging_Dave,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_office_Mai,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Office
+Bull_office_Anne,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Office
+Bull_lodging_Abby,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_lodging_Graciela,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_lodging_Elena,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_lodging_Allen,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_lodging_Charlotte,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_lodging_Xavier,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_lodging_Jeremiah,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_assembly_Newton,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_services_Nadine,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Services
+Bull_office_Rob,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Office
+Bull_education_Jae,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Nolan,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_assembly_Lesa,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_lodging_Hugo,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Lodging/residential
+Bull_assembly_Daryl,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,166,True,False,CAL336,Entertainment/public assembly
+Bull_office_Chantel,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Office
+Bull_education_Mervin,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_assembly_Amalia,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_education_Delia,Bull,Summer_2016,2016-07-18 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bull_education_Barry,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_office_Efren,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Office
+Bull_education_Violeta,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_assembly_Freddie,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_education_Dan,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Dania,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Bernice,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Education
+Bull_public_Hyun,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Public services
+Bull_lodging_Anibal,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_education_Nina,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_lodging_Danielle,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Lodging/residential
+Bull_education_Racheal,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_assembly_Gerri,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_education_Linnie,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Hayley,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_services_Jeanmarie,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Services
+Bull_lodging_Melissa,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Lodging/residential
+Bull_education_Juan,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,305,False,False,168,True,False,CAL336,Education
+Bull_office_Yvonne,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Office
+Bull_education_Gregory,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_assembly_Gigi,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_education_Myra,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_office_Ella,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Office
+Bull_education_Tracey,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_assembly_Goldie,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_assembly_Dorethea,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_education_Joseph,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_services_Rachelle,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Services
+Bull_assembly_Maren,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Entertainment/public assembly
+Bull_services_Winford,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Services
+Bull_office_Ivette,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Office
+Bull_office_Marco,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Office
+Bull_education_Luke,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_office_Claudia,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Office
+Bull_education_Dora,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_office_Sally,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Office
+Bull_education_Olive,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_office_Debbie,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Office
+Bull_education_Dottie,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Education
+Bull_education_Matilda,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,116,False,False,CAL336; FC168,Education
+Bull_education_Lenny,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_education_Stewart,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,306,False,False,168,True,False,CAL336,Education
+Bull_office_Trevor,Bull,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,308,False,False,168,True,False,CAL336,Office
+Bobcat_education_Miki,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bobcat_education_Barbra,Bobcat,Summer_2016,2016-07-18 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Coleman,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bobcat_education_Alissa,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bobcat_other_Jovita,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Bobcat_assembly_Franklin,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bobcat_education_Angela,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bobcat_education_Whitney,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bobcat_office_Justine,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,253,False,False,168,True,False,CAL336,Office
+Bobcat_office_Melody,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,252,False,False,168,True,False,CAL336,Office
+Bobcat_office_Nikita,Bobcat,Summer_2016,2016-07-18 00:00:00,23,True,71,True,167,True,335,True,True,168,True,True,NONE,Office
+Bobcat_education_Marisha,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Education
+Bobcat_education_Toni,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bobcat_office_Alma,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bobcat_education_Rodrick,Bobcat,Summer_2016,2016-07-18 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Karin,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,167,True,335,True,True,168,True,True,NONE,Education
+Bobcat_education_Monte,Bobcat,Summer_2016,2016-07-18 00:00:00,0,False,0,False,0,False,13,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Jayne,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bobcat_office_Kassandra,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bobcat_other_Howard,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Other
+Bobcat_other_Timothy,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Bobcat_warehouse_Charlie,Bobcat,Summer_2016,2016-07-18 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Warehouse/storage
+Bobcat_science_Tammy,Bobcat,Summer_2016,2016-07-18 00:00:00,1,False,2,False,4,False,7,False,False,3,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Technology/science
+Bobcat_education_Dylan,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bobcat_public_Angie,Bobcat,Summer_2016,2016-07-18 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Public services
+Bobcat_assembly_Camilla,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,166,True,334,True,True,168,True,True,NONE,Entertainment/public assembly
+Bobcat_assembly_Adam,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,167,True,333,True,True,168,True,True,NONE,Entertainment/public assembly
+Bobcat_assembly_Billy,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bobcat_education_Rosalva,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bobcat_education_Hollis,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bobcat_education_Seth,Bobcat,Summer_2016,2016-07-18 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Emile,Bobcat,Summer_2016,2016-07-18 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_lodging_Nickolas,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bobcat_lodging_Darin,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bobcat_lodging_Melaine,Bobcat,Summer_2016,2016-07-18 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Rosalie,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Misty,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Mattie,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Diann,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Gina,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Tina,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Russell,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Vincent,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Panther_education_Shelton,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Karla,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_assembly_Denice,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_education_Sophia,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Willa,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Annetta,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Aurora,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Graham,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Karri,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Valarie,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Hugh,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Larry,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Mohammad,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Jeane,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Jonathan,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Genevieve,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Alecia,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Jesus,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Catherine,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Awilda,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Garth,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Quintin,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Teofila,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Ivan,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Shauna,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Hattie,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Jana,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Teresita,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Cornelia,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Tracie,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Lois,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Taryn,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_assembly_David,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_office_Kristen,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_other_Lucina,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_retail_Kristina,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Rachel,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Gilbert,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Lester,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Felix,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_other_Tyrone,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,71,True,167,True,335,True,True,168,True,True,NONE,Other
+Panther_lodging_Myrtle,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_other_Bettie,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_parking_Asia,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_education_Edna,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Otto,Panther,Autumn_2016,2016-10-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Office
+Panther_education_Violet,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Christian,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Alita,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Edison,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Sonja,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_assembly_Pamella,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_education_Neal,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Blaine,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Floyd,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Jorge,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Edmond,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Kaitlin,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Fausto,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Janice,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_parking_Charlene,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Jody,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,167,True,330,True,True,152,True,True,NONE,Parking
+Panther_parking_Mellissa,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Stanley,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Adela,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Lorriane,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Alaina,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_education_Zelda,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Jerome,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Anastasia,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Enriqueta,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,166,True,332,True,True,161,True,True,NONE,Education
+Panther_office_Lauretta,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Patti,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_other_Bethel,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_office_Brent,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_other_Lula,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_office_Hannah,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Else,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Janis,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_assembly_Carrol,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_assembly_Gwyneth,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_retail_Romeo,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_lodging_Gale,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Emily,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Lavinia,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Clementine,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Scarlett,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Kara,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Kirk,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Cora,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Marisol,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Danica,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Dianna,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Antonette,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,167,True,335,True,True,168,True,True,NONE,Office
+Panther_office_Christin,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Cleopatra,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Ruthie,Panther,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_education_Kiera,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Della,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Lashandra,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Megan,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Mercedes,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Audrea,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Derrick,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Karyl,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Madeline,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Leslie,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_So,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Jasper,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Cecilia,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Julius,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Margarito,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Zenia,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Derick,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Terrance,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Kristopher,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Billi,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Takako,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Lizbeth,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_lodging_Donna,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Renea,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Elmer,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Dorthy,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Janie,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Celia,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Oliva,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Pricilla,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Phillip,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Armand,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_assembly_Colleen,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Robin_public_Carolina,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Public services
+Robin_public_Cami,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Public services
+Robin_office_Shirlene,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Gayle,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Dina,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Victor,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Lindsay,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Adolph,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Saul,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Donald,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Wai,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Zelma,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Antonina,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Serena,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Soledad,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Erma,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Addie,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Maryann,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Sammie,Robin,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_office_Lilla,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_lodging_Caren,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_education_Clarice,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_office_Hilton,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_lodging_Leonard,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_education_Roseann,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,84,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bull_education_Brenda,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_assembly_Nick,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_education_Brady,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Antonia,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Dakota,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_lodging_Terence,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_education_Annette,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,0,False,0,False,0,False,False,161,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_lodging_Perry,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_assembly_Vanessa,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_education_Lydia,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Kristal,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Bryon,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_services_Juanita,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Services
+Bull_education_Reynaldo,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Reina,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Sebastian,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Miquel,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Summer,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_public_Jefferson,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Public services
+Bull_education_Pamela,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Fabiola,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Miranda,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Shona,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Carl,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Jeffery,Bull,Autumn_2016,2016-10-17 00:00:00,1,False,25,False,121,False,289,False,False,162,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_lodging_Lettie,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_lodging_Carie,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_assembly_Brandon,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_education_Mario,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_assembly_Katia,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_office_Myron,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_education_Krista,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Venita,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_assembly_Beau,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_education_Brain,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Nichole,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Pablo,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Arthur,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Elva,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Brandi,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Magaret,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_assembly_Lance,Bull,Autumn_2016,2016-10-17 00:00:00,1,False,25,False,121,False,289,False,False,161,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_education_Genie,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Geneva,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_assembly_Nathanial,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_education_Patrina,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Lyn,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_lodging_Travis,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_education_Kendra,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Clarita,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_office_Nicolas,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_education_Roland,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_lodging_Dave,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_office_Mai,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_office_Anne,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_lodging_Abby,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_lodging_Graciela,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_lodging_Elena,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_lodging_Allen,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_lodging_Charlotte,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_lodging_Xavier,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_lodging_Jeremiah,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_assembly_Newton,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,22,False,118,False,283,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_services_Nadine,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Services
+Bull_office_Rob,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_education_Jae,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Nolan,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_assembly_Lesa,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_lodging_Hugo,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_assembly_Daryl,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,116,False,281,False,False,152,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_office_Chantel,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_education_Mervin,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_assembly_Amalia,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_education_Delia,Bull,Autumn_2016,2016-10-17 00:00:00,1,False,25,False,121,False,289,False,False,162,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Barry,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_office_Efren,Bull,Autumn_2016,2016-10-17 00:00:00,1,False,25,False,121,False,289,False,False,162,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_education_Violeta,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_assembly_Freddie,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_education_Dan,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Dania,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Bernice,Bull,Autumn_2016,2016-10-17 00:00:00,1,False,25,False,121,False,289,False,False,161,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_public_Hyun,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Public services
+Bull_lodging_Anibal,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_education_Nina,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_lodging_Danielle,Bull,Autumn_2016,2016-10-17 00:00:00,1,False,25,False,121,False,289,False,False,161,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_education_Racheal,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_assembly_Gerri,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_education_Linnie,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Hayley,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_services_Jeanmarie,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Services
+Bull_lodging_Melissa,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Bull_education_Juan,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,286,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_office_Yvonne,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_education_Gregory,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_assembly_Gigi,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_education_Myra,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_office_Ella,Bull,Autumn_2016,2016-10-17 00:00:00,1,False,25,False,121,False,289,False,False,161,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_education_Tracey,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_assembly_Goldie,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_assembly_Dorethea,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_education_Joseph,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_services_Rachelle,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Services
+Bull_assembly_Maren,Bull,Autumn_2016,2016-10-17 00:00:00,1,False,25,False,121,False,289,False,False,161,True,False,CAL24; CAL72; CAL168; CAL336,Entertainment/public assembly
+Bull_services_Winford,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Services
+Bull_office_Ivette,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_office_Marco,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_education_Luke,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_office_Claudia,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_education_Dora,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_office_Sally,Bull,Autumn_2016,2016-10-17 00:00:00,1,False,25,False,121,False,289,False,False,161,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_education_Olive,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_office_Debbie,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bull_education_Dottie,Bull,Autumn_2016,2016-10-17 00:00:00,1,False,25,False,121,False,289,False,False,162,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Matilda,Bull,Autumn_2016,2016-10-17 00:00:00,1,False,25,False,121,False,289,False,False,161,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Lenny,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_education_Stewart,Bull,Autumn_2016,2016-10-17 00:00:00,0,False,23,False,119,False,287,False,False,160,True,False,CAL24; CAL72; CAL168; CAL336,Education
+Bull_office_Trevor,Bull,Autumn_2016,2016-10-17 00:00:00,1,False,25,False,121,False,289,False,False,162,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Bobcat_education_Miki,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,334,True,True,167,True,True,NONE,Education
+Bobcat_education_Barbra,Bobcat,Autumn_2016,2016-10-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Coleman,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Education
+Bobcat_education_Alissa,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Education
+Bobcat_other_Jovita,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Other
+Bobcat_assembly_Franklin,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,145,False,312,False,False,168,True,False,CAL168; CAL336,Entertainment/public assembly
+Bobcat_education_Angela,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Education
+Bobcat_education_Whitney,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Education
+Bobcat_office_Justine,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Office
+Bobcat_office_Melody,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,334,True,True,168,True,True,NONE,Office
+Bobcat_office_Nikita,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Office
+Bobcat_education_Marisha,Bobcat,Autumn_2016,2016-10-17 00:00:00,23,True,70,True,165,True,332,True,True,168,True,True,NONE,Education
+Bobcat_education_Toni,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Education
+Bobcat_office_Alma,Bobcat,Autumn_2016,2016-10-17 00:00:00,23,True,70,True,166,True,332,True,True,166,True,True,NONE,Office
+Bobcat_education_Rodrick,Bobcat,Autumn_2016,2016-10-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Karin,Bobcat,Autumn_2016,2016-10-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Monte,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Education
+Bobcat_education_Jayne,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Education
+Bobcat_office_Kassandra,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Office
+Bobcat_other_Howard,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Other
+Bobcat_other_Timothy,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Other
+Bobcat_warehouse_Charlie,Bobcat,Autumn_2016,2016-10-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Warehouse/storage
+Bobcat_science_Tammy,Bobcat,Autumn_2016,2016-10-17 00:00:00,0,False,1,False,3,False,6,False,False,4,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Technology/science
+Bobcat_education_Dylan,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Education
+Bobcat_public_Angie,Bobcat,Autumn_2016,2016-10-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Public services
+Bobcat_assembly_Camilla,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,332,True,True,168,True,True,NONE,Entertainment/public assembly
+Bobcat_assembly_Adam,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Entertainment/public assembly
+Bobcat_assembly_Billy,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Entertainment/public assembly
+Bobcat_education_Rosalva,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Education
+Bobcat_education_Hollis,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Education
+Bobcat_education_Seth,Bobcat,Autumn_2016,2016-10-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Emile,Bobcat,Autumn_2016,2016-10-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_lodging_Nickolas,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Lodging/residential
+Bobcat_lodging_Darin,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Lodging/residential
+Bobcat_lodging_Melaine,Bobcat,Autumn_2016,2016-10-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Rosalie,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Misty,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Mattie,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Diann,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Gina,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Tina,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Russell,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Vincent,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Shelton,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Karla,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_assembly_Denice,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_education_Sophia,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Willa,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Annetta,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Aurora,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Graham,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Karri,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Valarie,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Hugh,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Larry,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Mohammad,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Jeane,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Jonathan,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Genevieve,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Alecia,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Jesus,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Catherine,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Awilda,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Garth,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Quintin,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Teofila,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Ivan,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Shauna,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Hattie,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Jana,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Teresita,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Cornelia,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Tracie,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Lois,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Taryn,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_assembly_David,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_office_Kristen,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_other_Lucina,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_retail_Kristina,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Rachel,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Gilbert,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Lester,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Felix,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_other_Tyrone,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_lodging_Myrtle,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_other_Bettie,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_parking_Asia,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_education_Edna,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Otto,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Violet,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Christian,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Alita,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Edison,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Sonja,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_assembly_Pamella,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_education_Neal,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Blaine,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Floyd,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Jorge,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Edmond,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Kaitlin,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Fausto,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Janice,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_parking_Charlene,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Jody,Panther,Winter_2017,2017-01-16 00:00:00,24,True,71,True,163,True,319,False,False,154,True,False,CAL336,Parking
+Panther_parking_Mellissa,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Stanley,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Adela,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Lorriane,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Alaina,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_education_Zelda,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Jerome,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Anastasia,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Enriqueta,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Lauretta,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Patti,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_other_Bethel,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_office_Brent,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_other_Lula,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_office_Hannah,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Else,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Janis,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_assembly_Carrol,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_assembly_Gwyneth,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_retail_Romeo,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_lodging_Gale,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Emily,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Lavinia,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Clementine,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Scarlett,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Kara,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Kirk,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Cora,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Marisol,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Danica,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Dianna,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Antonette,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Christin,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Cleopatra,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Ruthie,Panther,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_education_Kiera,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Della,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,335,True,True,167,True,True,NONE,Education
+Robin_education_Lashandra,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Megan,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Mercedes,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Audrea,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Derrick,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Karyl,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Madeline,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Leslie,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_So,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Jasper,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Cecilia,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Julius,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Margarito,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Zenia,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Derick,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Terrance,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Kristopher,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Billi,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Takako,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Lizbeth,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_lodging_Donna,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Renea,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Elmer,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Dorthy,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Janie,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Celia,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Oliva,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Pricilla,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Phillip,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Armand,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_assembly_Colleen,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Robin_public_Carolina,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Public services
+Robin_public_Cami,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Public services
+Robin_office_Shirlene,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Gayle,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Dina,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Victor,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Lindsay,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Adolph,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Saul,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Donald,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Wai,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Zelma,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Antonina,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Serena,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Soledad,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Erma,Robin,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Office
+Robin_office_Addie,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Maryann,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Sammie,Robin,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_office_Lilla,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_lodging_Caren,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,333,True,True,168,True,True,NONE,Lodging/residential
+Bull_education_Clarice,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_office_Hilton,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_lodging_Leonard,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_education_Roseann,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Brenda,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,317,False,False,168,True,False,CAL336,Education
+Bull_assembly_Nick,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_education_Brady,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Antonia,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Dakota,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_lodging_Terence,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_education_Annette,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_lodging_Perry,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_assembly_Vanessa,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_education_Lydia,Bull,Winter_2017,2017-01-16 00:00:00,1,False,3,False,7,False,20,False,False,7,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bull_education_Kristal,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Bryon,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_services_Juanita,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Services
+Bull_education_Reynaldo,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Reina,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Sebastian,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Miquel,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Summer,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_public_Jefferson,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Public services
+Bull_education_Pamela,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Fabiola,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Miranda,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Shona,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Carl,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Jeffery,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_lodging_Lettie,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_lodging_Carie,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_assembly_Brandon,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_education_Mario,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_assembly_Katia,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_office_Myron,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_education_Krista,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Venita,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_assembly_Beau,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_education_Brain,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Nichole,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Pablo,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Arthur,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Elva,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Brandi,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Magaret,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_assembly_Lance,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_education_Genie,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Geneva,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_assembly_Nathanial,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_education_Patrina,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Lyn,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_lodging_Travis,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_education_Kendra,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Clarita,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_office_Nicolas,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_education_Roland,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_lodging_Dave,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_office_Mai,Bull,Winter_2017,2017-01-16 00:00:00,6,False,28,False,110,False,262,False,False,42,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Office
+Bull_office_Anne,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_lodging_Abby,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_lodging_Graciela,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_lodging_Elena,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_lodging_Allen,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_lodging_Charlotte,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_lodging_Xavier,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_lodging_Jeremiah,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_assembly_Newton,Bull,Winter_2017,2017-01-16 00:00:00,13,False,39,False,89,False,178,False,False,124,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Entertainment/public assembly
+Bull_services_Nadine,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Services
+Bull_office_Rob,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_education_Jae,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Nolan,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_assembly_Lesa,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_lodging_Hugo,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_assembly_Daryl,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,164,True,True,NONE,Entertainment/public assembly
+Bull_office_Chantel,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,325,True,True,168,True,True,NONE,Office
+Bull_education_Mervin,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_assembly_Amalia,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_education_Delia,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Barry,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_office_Efren,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_education_Violeta,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_assembly_Freddie,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_education_Dan,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Dania,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Bernice,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_public_Hyun,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Public services
+Bull_lodging_Anibal,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_education_Nina,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_lodging_Danielle,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_education_Racheal,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_assembly_Gerri,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_education_Linnie,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Hayley,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_services_Jeanmarie,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Services
+Bull_lodging_Melissa,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bull_education_Juan,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_office_Yvonne,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_education_Gregory,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_assembly_Gigi,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,325,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_education_Myra,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_office_Ella,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_education_Tracey,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_assembly_Goldie,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_assembly_Dorethea,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_education_Joseph,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_services_Rachelle,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Services
+Bull_assembly_Maren,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_services_Winford,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Services
+Bull_office_Ivette,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_office_Marco,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_education_Luke,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_office_Claudia,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_education_Dora,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_office_Sally,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_education_Olive,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_office_Debbie,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_education_Dottie,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,323,True,True,168,True,True,NONE,Education
+Bull_education_Matilda,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Lenny,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Stewart,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_office_Trevor,Bull,Winter_2017,2017-01-16 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bobcat_education_Miki,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Barbra,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Coleman,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Alissa,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_other_Jovita,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,24,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Other
+Bobcat_assembly_Franklin,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Entertainment/public assembly
+Bobcat_education_Angela,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Whitney,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_office_Justine,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Office
+Bobcat_office_Melody,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Office
+Bobcat_office_Nikita,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Office
+Bobcat_education_Marisha,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Toni,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_office_Alma,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Office
+Bobcat_education_Rodrick,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Karin,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Monte,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Jayne,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_office_Kassandra,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Office
+Bobcat_other_Howard,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Other
+Bobcat_other_Timothy,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Other
+Bobcat_warehouse_Charlie,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Warehouse/storage
+Bobcat_science_Tammy,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Technology/science
+Bobcat_education_Dylan,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_public_Angie,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Public services
+Bobcat_assembly_Camilla,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Entertainment/public assembly
+Bobcat_assembly_Adam,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Entertainment/public assembly
+Bobcat_assembly_Billy,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,27,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Entertainment/public assembly
+Bobcat_education_Rosalva,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Hollis,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Seth,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Emile,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_lodging_Nickolas,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Lodging/residential
+Bobcat_lodging_Darin,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Lodging/residential
+Bobcat_lodging_Melaine,Bobcat,Winter_2017,2017-01-16 00:00:00,0,False,0,False,0,False,28,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Lodging/residential
+Panther_education_Rosalie,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Misty,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Mattie,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Diann,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Gina,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Tina,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Russell,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Vincent,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Shelton,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Karla,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_assembly_Denice,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_education_Sophia,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Willa,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Annetta,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Aurora,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Graham,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Karri,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Valarie,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Hugh,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Larry,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Mohammad,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Jeane,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Jonathan,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Genevieve,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Alecia,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Jesus,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Catherine,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Awilda,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Garth,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Quintin,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Teofila,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Ivan,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Shauna,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Hattie,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Jana,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Teresita,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Cornelia,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Tracie,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Lois,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Taryn,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_assembly_David,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_office_Kristen,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_other_Lucina,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_retail_Kristina,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Rachel,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Gilbert,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Lester,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_retail_Felix,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_other_Tyrone,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_lodging_Myrtle,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_other_Bettie,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_parking_Asia,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_education_Edna,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Otto,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Violet,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Christian,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Alita,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Edison,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Sonja,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_assembly_Pamella,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,167,True,335,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_education_Neal,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Blaine,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Floyd,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Jorge,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Edmond,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Kaitlin,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Fausto,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Janice,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_parking_Charlene,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Jody,Panther,Spring_2017,2017-04-17 00:00:00,23,True,67,False,161,True,299,False,False,165,True,False,CAL72; CAL336,Parking
+Panther_parking_Mellissa,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Stanley,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Adela,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Lorriane,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_parking_Alaina,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Parking
+Panther_education_Zelda,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_education_Jerome,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Anastasia,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Enriqueta,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Lauretta,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Patti,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_other_Bethel,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_office_Brent,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_other_Lula,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Panther_office_Hannah,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Else,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Janis,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_assembly_Carrol,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_assembly_Gwyneth,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Panther_retail_Romeo,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Retail
+Panther_lodging_Gale,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_education_Emily,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Lavinia,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Clementine,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_education_Scarlett,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_lodging_Kara,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Kirk,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Cora,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_lodging_Marisol,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Danica,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_lodging_Dianna,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Panther_office_Antonette,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Panther_office_Christin,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,16,False,False,FC168,Office
+Panther_education_Cleopatra,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Panther_office_Ruthie,Panther,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_education_Kiera,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Della,Robin,Spring_2017,2017-04-17 00:00:00,23,True,70,True,166,True,331,True,True,168,True,True,NONE,Education
+Robin_education_Lashandra,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Megan,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Mercedes,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Audrea,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Derrick,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Karyl,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Madeline,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Leslie,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_So,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Jasper,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Cecilia,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Julius,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Margarito,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Zenia,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Derick,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Terrance,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Kristopher,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Billi,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Takako,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_education_Lizbeth,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Robin_lodging_Donna,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Renea,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Elmer,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Dorthy,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Janie,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Celia,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Oliva,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Pricilla,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_lodging_Phillip,Robin,Spring_2017,2017-04-17 00:00:00,2,False,50,False,146,False,314,False,False,146,True,False,CAL24; CAL72; CAL168; CAL336,Lodging/residential
+Robin_lodging_Armand,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Robin_assembly_Colleen,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Robin_public_Carolina,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Public services
+Robin_public_Cami,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Public services
+Robin_office_Shirlene,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Gayle,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Dina,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Victor,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Lindsay,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Adolph,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Saul,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Donald,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Wai,Robin,Spring_2017,2017-04-17 00:00:00,2,False,50,False,146,False,314,False,False,146,True,False,CAL24; CAL72; CAL168; CAL336,Office
+Robin_office_Zelma,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Antonina,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Serena,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Soledad,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Erma,Robin,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Office
+Robin_office_Addie,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Maryann,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Robin_office_Sammie,Robin,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bull_office_Lilla,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_lodging_Caren,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_education_Clarice,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_office_Hilton,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_lodging_Leonard,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_education_Roseann,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Brenda,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_assembly_Nick,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Entertainment/public assembly
+Bull_education_Brady,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Antonia,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_education_Dakota,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_lodging_Terence,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_education_Annette,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_lodging_Perry,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_assembly_Vanessa,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Entertainment/public assembly
+Bull_education_Lydia,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Kristal,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Bryon,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_services_Juanita,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,165,True,True,NONE,Services
+Bull_education_Reynaldo,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Reina,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Sebastian,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Miquel,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Summer,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_public_Jefferson,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Public services
+Bull_education_Pamela,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Fabiola,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Miranda,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Shona,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Carl,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Jeffery,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_lodging_Lettie,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_lodging_Carie,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_assembly_Brandon,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Entertainment/public assembly
+Bull_education_Mario,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_assembly_Katia,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,121,False,289,False,False,162,True,False,CAL168; CAL336,Entertainment/public assembly
+Bull_office_Myron,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_education_Krista,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Venita,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_assembly_Beau,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bull_education_Brain,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Nichole,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Pablo,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Arthur,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Elva,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Brandi,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Magaret,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_assembly_Lance,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Entertainment/public assembly
+Bull_education_Genie,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Geneva,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_assembly_Nathanial,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Entertainment/public assembly
+Bull_education_Patrina,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Lyn,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_lodging_Travis,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_education_Kendra,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Clarita,Bull,Spring_2017,2017-04-17 00:00:00,23,True,71,True,167,True,329,True,True,167,True,True,NONE,Education
+Bull_office_Nicolas,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_education_Roland,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_lodging_Dave,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_office_Mai,Bull,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Office
+Bull_office_Anne,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_lodging_Abby,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_lodging_Graciela,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,106,False,274,False,False,167,True,False,CAL168; CAL336,Lodging/residential
+Bull_lodging_Elena,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_lodging_Allen,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_lodging_Charlotte,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_lodging_Xavier,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_lodging_Jeremiah,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_assembly_Newton,Bull,Spring_2017,2017-04-17 00:00:00,23,True,71,True,158,False,314,False,False,164,True,False,CAL168; CAL336,Entertainment/public assembly
+Bull_services_Nadine,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Services
+Bull_office_Rob,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_education_Jae,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Nolan,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_assembly_Lesa,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Entertainment/public assembly
+Bull_lodging_Hugo,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_assembly_Daryl,Bull,Spring_2017,2017-04-17 00:00:00,24,True,70,True,163,True,331,True,True,164,True,True,NONE,Entertainment/public assembly
+Bull_office_Chantel,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_education_Mervin,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_assembly_Amalia,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Entertainment/public assembly
+Bull_education_Delia,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Barry,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,148,False,316,False,False,168,True,False,CAL168; CAL336,Education
+Bull_office_Efren,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_education_Violeta,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_assembly_Freddie,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Entertainment/public assembly
+Bull_education_Dan,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Dania,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Bernice,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_public_Hyun,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Public services
+Bull_lodging_Anibal,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_education_Nina,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_lodging_Danielle,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_education_Racheal,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bull_assembly_Gerri,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Entertainment/public assembly
+Bull_education_Linnie,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Hayley,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_services_Jeanmarie,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Services
+Bull_lodging_Melissa,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Lodging/residential
+Bull_education_Juan,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_office_Yvonne,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_education_Gregory,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,162,True,True,NONE,Education
+Bull_assembly_Gigi,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Entertainment/public assembly
+Bull_education_Myra,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_office_Ella,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_education_Tracey,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_assembly_Goldie,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Entertainment/public assembly
+Bull_assembly_Dorethea,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Entertainment/public assembly
+Bull_education_Joseph,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_services_Rachelle,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Services
+Bull_assembly_Maren,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,121,False,289,False,False,162,True,False,CAL168; CAL336,Entertainment/public assembly
+Bull_services_Winford,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Services
+Bull_office_Ivette,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_office_Marco,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_education_Luke,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_office_Claudia,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_education_Dora,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_office_Sally,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_education_Olive,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_office_Debbie,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bull_education_Dottie,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Matilda,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Lenny,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_education_Stewart,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Education
+Bull_office_Trevor,Bull,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,167,True,True,NONE,Office
+Bobcat_education_Miki,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Barbra,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Coleman,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bobcat_education_Alissa,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bobcat_other_Jovita,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,335,True,True,168,True,True,NONE,Other
+Bobcat_assembly_Franklin,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Entertainment/public assembly
+Bobcat_education_Angela,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,166,True,334,True,True,168,True,True,NONE,Education
+Bobcat_education_Whitney,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_office_Justine,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bobcat_office_Melody,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bobcat_office_Nikita,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bobcat_education_Marisha,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Toni,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_office_Alma,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bobcat_education_Rodrick,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Karin,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Monte,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Jayne,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_office_Kassandra,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Office
+Bobcat_other_Howard,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,166,True,332,True,True,165,True,True,NONE,Other
+Bobcat_other_Timothy,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Other
+Bobcat_warehouse_Charlie,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Warehouse/storage
+Bobcat_science_Tammy,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Technology/science
+Bobcat_education_Dylan,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Education
+Bobcat_public_Angie,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Public services
+Bobcat_assembly_Camilla,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Entertainment/public assembly
+Bobcat_assembly_Adam,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Entertainment/public assembly
+Bobcat_assembly_Billy,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Entertainment/public assembly
+Bobcat_education_Rosalva,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Hollis,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Seth,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_education_Emile,Bobcat,Spring_2017,2017-04-17 00:00:00,0,False,0,False,0,False,0,False,False,0,False,False,CAL24; CAL72; CAL168; CAL336; FC168,Education
+Bobcat_lodging_Nickolas,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bobcat_lodging_Darin,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential
+Bobcat_lodging_Melaine,Bobcat,Spring_2017,2017-04-17 00:00:00,24,True,72,True,168,True,336,True,True,168,True,True,NONE,Lodging/residential

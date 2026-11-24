@@ -1,34 +1,47 @@
 """
 Full Forecasting Pipeline Runner for Model A and Model B.
-Protocol Version: 1.7
+Protocol Version: 1.8 (Section 8.0 - 8.6)
 Coordinates:
-    - Site partitioning and candidate pool separation
+    - Site partitioning and candidate pool separation (filtered to electricity meters)
+    - Target cohort eligibility evaluation and roster artifact generation
     - Model A baseline diurnal shape construction & scaling
     - Model B prediction template extraction, similarity vector construction & kNN ranking
-    - Prediction output export to evaluation/predictions.csv
-    - Automated metrics calculation export to evaluation/metrics.csv
+    - Retained-NaN policy enforcement (1,237,824 forecast predictions)
+    - Building-level metrics export (7,368 rows x 12 cols)
+    - Condition-level statistical tests export (16 rows x 18 cols)
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import shutil
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+# Ensure repository root is on sys.path
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 import numpy as np
 
 from evaluation.evaluator import (
+    BUILDING_METRICS_COLUMNS,
+    METRICS_COLUMNS,
     PREDICTIONS_SCHEMA,
-    evaluate_records,
-    write_metrics_csv,
+    STATISTICAL_TESTS_COLUMNS,
+    evaluate_building_metrics,
+    evaluate_statistical_tests,
+    write_csv_table,
 )
+from evaluation.verify_roster import verify_and_generate_roster
 from src.data.loader import (
     HISTORY_LENGTHS,
-    SEASONAL_ORIGINS,
     check_target_cohort_eligibility,
+    get_electricity_building_ids,
     load_metadata_records,
     load_meter_series_dict,
     partition_metadata_records,
@@ -47,37 +60,72 @@ from src.models.model_b import (
     select_top5_donors,
 )
 
+CANONICAL_SEASONS = [
+    ("Summer_2016", "2016-07-18 00:00:00"),
+    ("Autumn_2016", "2016-10-17 00:00:00"),
+    ("Winter_2017", "2017-01-16 00:00:00"),
+    ("Spring_2017", "2017-04-17 00:00:00"),
+]
+
 
 def run_pipeline(
     electricity_path: Path,
     metadata_path: Path,
     predictions_output_path: Path,
-    metrics_output_path: Path,
+    building_metrics_output_path: Path,
+    statistical_output_path: Path,
+    roster_output_path: Path,
+    legacy_metrics_output_path: Optional[Path] = None,
 ) -> None:
     """
     Executes the full forecasting pipeline across all 4 seasons and 4 history lengths.
     Zero pandas dependency; uses pure Python standard library + NumPy + SciPy.
     """
-    print(f"Loading metadata from {metadata_path}...")
+    print("=" * 60)
+    print("STARTING COLD-START FORECASTING PIPELINE (PROTOCOL V1.8)")
+    print("=" * 60)
+
+    # -------------------------------------------------------------------------
+    # 0. Generate Building Eligibility Roster (1,260 rows)
+    # -------------------------------------------------------------------------
+    print(f"\n[Step 0] Generating Building Eligibility Roster ({roster_output_path})...")
+    verify_and_generate_roster(electricity_path, metadata_path, roster_output_path)
+
+    # -------------------------------------------------------------------------
+    # 1. Metadata Partitioning (Pre-filtered by Electricity Meters)
+    # -------------------------------------------------------------------------
+    print(f"\n[Step 1] Loading and partitioning metadata records...")
+    elec_building_ids = get_electricity_building_ids(electricity_path)
     meta_records = load_metadata_records(metadata_path)
-    target_meta, donor_all_meta, donor_model_b_meta = partition_metadata_records(meta_records)
+
+    target_meta, donor_all_meta, donor_model_b_meta = partition_metadata_records(
+        meta_records, electricity_building_ids=elec_building_ids
+    )
 
     target_ids = {r["building_id"] for r in target_meta}
     donor_all_ids = {r["building_id"] for r in donor_all_meta}
     needed_building_ids = target_ids.union(donor_all_ids)
 
     print(
-        f"Partitioned Campuses: {len(target_meta)} Target Buildings (Bull, Panther, Robin, Bobcat); "
+        f"Partitioned Campuses (Filtered to Electricity Meters): "
+        f"{len(target_meta)} Target Buildings (Bull, Panther, Robin, Bobcat); "
         f"{len(donor_all_meta)} Model A Donors (15 sites); "
         f"{len(donor_model_b_meta)} Model B Donors with valid usage."
     )
 
-    print(f"Loading electricity readings from {electricity_path}...")
+    # -------------------------------------------------------------------------
+    # 2. Electricity Time Series Ingestion
+    # -------------------------------------------------------------------------
+    print(f"\n[Step 2] Loading electricity meter readings for {len(needed_building_ids)} buildings...")
     meter_data = load_meter_series_dict(electricity_path, building_ids=needed_building_ids)
+    print(f"Ingested time series for {len(meter_data)} buildings successfully.")
 
     all_prediction_records: List[Dict] = []
 
-    for season, origin_str in SEASONAL_ORIGINS.items():
+    # -------------------------------------------------------------------------
+    # 3. Seasonal Forecasting Loops
+    # -------------------------------------------------------------------------
+    for season, origin_str in CANONICAL_SEASONS:
         origin_dt = datetime.strptime(origin_str, "%Y-%m-%d %H:%M:%S")
         donor_start_dt = origin_dt - timedelta(hours=672)
         fc_end_dt = origin_dt + timedelta(hours=168)
@@ -87,9 +135,7 @@ def run_pipeline(
         print(f"Processing Season: {season} (Origin: {origin_dt})")
         print(f"==========================================")
 
-        # ---------------------------------------------------------------------
-        # 1. Model A Global Diurnal Shape Construction
-        # ---------------------------------------------------------------------
+        # 3a. Model A Global Diurnal Shape Construction
         print("Evaluating Model A donor pool eligibility (>=605h, 24h coverage, mean > 0)...")
         model_a_donor_profiles = []
         for d_row in donor_all_meta:
@@ -108,9 +154,7 @@ def run_pipeline(
         if len(model_a_donor_profiles) > 0:
             global_shape = build_global_diurnal_shape(model_a_donor_profiles)
 
-        # ---------------------------------------------------------------------
-        # 2. Model B Prediction Templates & Area Filter
-        # ---------------------------------------------------------------------
+        # 3b. Model B Prediction Templates & Area Filter
         print("Evaluating Model B donor pool (sqm > 0, template completeness & internal interpolation)...")
         model_b_eligible_donors = []  # tuples: (building_id, site_id, usage, sqm, norm_template)
 
@@ -135,10 +179,7 @@ def run_pipeline(
 
         print(f"Model B Eligible Donors with valid templates: {len(model_b_eligible_donors)}")
 
-        # ---------------------------------------------------------------------
-        # Common Target Cohort Filtering (Protocol V1.7 Section 4.2)
-        # Evaluated once per season across all 4 calibration windows & forecast GT.
-        # ---------------------------------------------------------------------
+        # 3c. Common Target Cohort Filtering
         seasonal_target_meta = [
             t_row for t_row in target_meta
             if t_row["building_id"] in meter_data
@@ -149,9 +190,7 @@ def run_pipeline(
             f"buildings passed universal calibration & forecast completeness gates."
         )
 
-        # ---------------------------------------------------------------------
-        # 3. Forecast Generation per History Length & Target Building
-        # ---------------------------------------------------------------------
+        # 3d. Forecast Generation per History Length & Target Building
         for h_days in HISTORY_LENGTHS:
             print(f"\n--- History Length: {h_days} Days ({h_days * 24} Hours) ---")
             calib_start_dt = origin_dt - timedelta(hours=24 * h_days)
@@ -173,34 +212,52 @@ def run_pipeline(
                 t_usage = t_row["primaryspaceusage"]
                 t_sqm = t_row["sqm"]
 
-                if t_id not in meter_data:
-                    continue
-
                 t_dict = meter_data[t_id]
                 _, calib_vals = slice_series(t_dict, calib_start_dt, origin_dt)
                 _, fc_actuals = slice_series(t_dict, origin_dt, fc_end_dt)
 
                 n_target_processed += 1
 
-                # 3a. Model A Forecast
+                # -------------------------------------------------------------
+                # Model A Forecast with Retained-NaN Policy
+                # -------------------------------------------------------------
+                preds_a = None
                 if global_shape is not None:
                     preds_a = generate_forecast_model_a(calib_vals, global_shape, fc_timestamps)
-                    if preds_a is not None:
-                        n_model_a_valid += 1
-                        for ts, act, pr in zip(fc_timestamps, fc_actuals, preds_a):
-                            all_prediction_records.append({
-                                "season": season,
-                                "forecast_start": origin_str,
-                                "building_id": t_id,
-                                "site_id": t_site,
-                                "history_days": h_days,
-                                "model": "Model A",
-                                "timestamp": ts.strftime("%Y-%m-%d %H:%M:%S"),
-                                "actual": act,
-                                "predicted": pr,
-                            })
 
-                # 3b. Model B Forecast
+                if preds_a is not None:
+                    n_model_a_valid += 1
+                    for ts, act, pr in zip(fc_timestamps, fc_actuals, preds_a):
+                        all_prediction_records.append({
+                            "season": season,
+                            "forecast_start": origin_str,
+                            "building_id": t_id,
+                            "site_id": t_site,
+                            "history_days": h_days,
+                            "model": "Model A",
+                            "timestamp": ts.strftime("%Y-%m-%d %H:%M:%S"),
+                            "actual": act,
+                            "predicted": pr,
+                        })
+                else:
+                    # Retained-NaN slice
+                    for ts, act in zip(fc_timestamps, fc_actuals):
+                        all_prediction_records.append({
+                            "season": season,
+                            "forecast_start": origin_str,
+                            "building_id": t_id,
+                            "site_id": t_site,
+                            "history_days": h_days,
+                            "model": "Model A",
+                            "timestamp": ts.strftime("%Y-%m-%d %H:%M:%S"),
+                            "actual": act,
+                            "predicted": np.nan,
+                        })
+
+                # -------------------------------------------------------------
+                # Model B Forecast with Retained-NaN Policy
+                # -------------------------------------------------------------
+                preds_b = None
                 if t_sqm > 0 and t_usage != "" and len(donor_sim_vectors) >= 5:
                     v_target = construct_similarity_vector(calib_vals, h_days)
                     candidate_scores = []
@@ -221,20 +278,35 @@ def run_pipeline(
                     top5_templates = select_top5_donors(candidate_scores)
                     if top5_templates is not None:
                         preds_b = generate_forecast_model_b(calib_vals, top5_templates)
-                        if preds_b is not None:
-                            n_model_b_valid += 1
-                            for ts, act, pr in zip(fc_timestamps, fc_actuals, preds_b):
-                                all_prediction_records.append({
-                                    "season": season,
-                                    "forecast_start": origin_str,
-                                    "building_id": t_id,
-                                    "site_id": t_site,
-                                    "history_days": h_days,
-                                    "model": "Model B",
-                                    "timestamp": ts.strftime("%Y-%m-%d %H:%M:%S"),
-                                    "actual": act,
-                                    "predicted": pr,
-                                })
+
+                if preds_b is not None:
+                    n_model_b_valid += 1
+                    for ts, act, pr in zip(fc_timestamps, fc_actuals, preds_b):
+                        all_prediction_records.append({
+                            "season": season,
+                            "forecast_start": origin_str,
+                            "building_id": t_id,
+                            "site_id": t_site,
+                            "history_days": h_days,
+                            "model": "Model B",
+                            "timestamp": ts.strftime("%Y-%m-%d %H:%M:%S"),
+                            "actual": act,
+                            "predicted": pr,
+                        })
+                else:
+                    # Retained-NaN slice
+                    for ts, act in zip(fc_timestamps, fc_actuals):
+                        all_prediction_records.append({
+                            "season": season,
+                            "forecast_start": origin_str,
+                            "building_id": t_id,
+                            "site_id": t_site,
+                            "history_days": h_days,
+                            "model": "Model B",
+                            "timestamp": ts.strftime("%Y-%m-%d %H:%M:%S"),
+                            "actual": act,
+                            "predicted": np.nan,
+                        })
 
             print(
                 f"Completed {season} ({h_days}d): Processed {n_target_processed} target buildings; "
@@ -242,39 +314,67 @@ def run_pipeline(
             )
 
     # -------------------------------------------------------------------------
-    # 4. Export Predictions and Compute Metrics
+    # 4. Export Predictions (1,237,824 rows)
     # -------------------------------------------------------------------------
-    predictions_output_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(predictions_output_path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=PREDICTIONS_SCHEMA)
-        writer.writeheader()
-        writer.writerows(all_prediction_records)
-    print(f"\nSuccessfully wrote {len(all_prediction_records)} prediction records to {predictions_output_path}.")
+    print(f"\n[Step 4] Writing {len(all_prediction_records)} prediction records to {predictions_output_path}...")
+    write_csv_table(all_prediction_records, PREDICTIONS_SCHEMA, predictions_output_path)
 
-    print("Running Member 2 Evaluation Engine...")
-    metrics_rows = evaluate_records(all_prediction_records)
-    write_metrics_csv(metrics_rows, metrics_output_path)
-    print(f"Successfully generated metrics summary in {metrics_output_path} ({len(metrics_rows)} conditions).")
+    # Mirror to evaluation/predictions.csv
+    eval_pred = Path("evaluation/predictions.csv")
+    if predictions_output_path.resolve() != eval_pred.resolve():
+        eval_pred.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(predictions_output_path, eval_pred)
+        print(f"Mirrored predictions to evaluation path: {eval_pred}")
+
+    # -------------------------------------------------------------------------
+    # 5. Evaluate and Export Building-Level Metrics (7,368 rows x 12 cols)
+    # -------------------------------------------------------------------------
+    print(f"\n[Step 5] Evaluating building-level metrics (7,368 rows)...")
+    building_rows = evaluate_building_metrics(all_prediction_records)
+    write_csv_table(building_rows, BUILDING_METRICS_COLUMNS, building_metrics_output_path)
+    print(f"Building-level metrics written to {building_metrics_output_path} ({len(building_rows)} rows).")
+
+    # -------------------------------------------------------------------------
+    # 6. Evaluate and Export Condition Statistical Tests (16 rows x 18 cols)
+    # -------------------------------------------------------------------------
+    print(f"\n[Step 6] Evaluating condition-level statistical tests (16 rows)...")
+    stat_rows, legacy_rows = evaluate_statistical_tests(all_prediction_records, building_rows=building_rows)
+    write_csv_table(stat_rows, STATISTICAL_TESTS_COLUMNS, statistical_output_path)
+    print(f"Statistical tests written to {statistical_output_path} ({len(stat_rows)} conditions).")
+
+    if legacy_metrics_output_path is not None:
+        write_csv_table(legacy_rows, METRICS_COLUMNS, legacy_metrics_output_path)
+        print(f"Legacy metrics written to {legacy_metrics_output_path} ({len(legacy_rows)} conditions).")
+
+    print("\n" + "=" * 60)
+    print("PIPELINE EXECUTION COMPLETE")
+    print("=" * 60)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="End-to-End Forecasting & Evaluation Pipeline (Protocol V1.7)")
+    parser = argparse.ArgumentParser(description="End-to-End Forecasting & Evaluation Pipeline (Protocol V1.8)")
     parser.add_argument("--electricity", type=str, default="data/electricity_cleaned.csv", help="Path to electricity_cleaned.csv")
     parser.add_argument("--metadata", type=str, default="data/metadata.csv", help="Path to metadata.csv")
-    parser.add_argument("--predictions", type=str, default="evaluation/predictions.csv", help="Path to output predictions.csv")
-    parser.add_argument("--metrics", type=str, default="evaluation/metrics.csv", help="Path to output metrics.csv")
+    parser.add_argument("--predictions", type=str, default="outputs/predictions/predictions.csv", help="Path to output predictions.csv")
+    parser.add_argument("--building-metrics", type=str, default="outputs/metrics/metrics.csv", help="Path to output building-level metrics.csv")
+    parser.add_argument("--statistical-tests", type=str, default="outputs/metrics/statistical_tests.csv", help="Path to output statistical_tests.csv")
+    parser.add_argument("--roster", type=str, default="artifacts/eligibility/building_eligibility_roster.csv", help="Path to output roster CSV")
+    parser.add_argument("--legacy-metrics", type=str, default="evaluation/metrics.csv", help="Path to legacy condition metrics.csv")
     args = parser.parse_args()
 
     elec_p = Path(args.electricity)
     meta_p = Path(args.metadata)
     preds_p = Path(args.predictions)
-    metrics_p = Path(args.metrics)
+    b_metr_p = Path(args.building_metrics)
+    stat_p = Path(args.statistical_tests)
+    roster_p = Path(args.roster)
+    legacy_p = Path(args.legacy_metrics) if args.legacy_metrics else None
 
     if not elec_p.exists() or not meta_p.exists():
         print(f"Error: Dataset files not found at {elec_p} or {meta_p}. Please place dataset files in data/.", file=sys.stderr)
         sys.exit(1)
 
-    run_pipeline(elec_p, meta_p, preds_p, metrics_p)
+    run_pipeline(elec_p, meta_p, preds_p, b_metr_p, stat_p, roster_p, legacy_p)
 
 
 if __name__ == "__main__":

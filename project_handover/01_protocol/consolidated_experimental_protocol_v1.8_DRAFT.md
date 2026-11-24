@@ -1,13 +1,12 @@
-# CONSOLIDATED EXPERIMENTAL PROTOCOL (VERSION 1.8 — PROPOSED DRAFT)
+# CONSOLIDATED EXPERIMENTAL PROTOCOL (VERSION 1.8 — FINAL SPECIFICATION DRAFT / REVIEW CANDIDATE)
 
 **Project Title:** Cold-Start Energy Forecasting for New Buildings  
 **Academic Context:** B.Tech Computer Science & Engineering (AI / ML) CA1  
-**Document Status:** Consolidated Experimental Protocol Version 1.8 (Proposed Reconciled Working Draft)  
-**Document Governance State:** **PROPOSED WORKING DRAFT ONLY**. This document synthesizes the ratified Version 1.7 baseline with the V1.8 Interface Addendum, Consistency Audits, Reconciliation Audits, and Member 2 Decision Records. **It does NOT constitute approved protocol or final joint authorization.**  
+**Document Status:** Consolidated Experimental Protocol Version 1.8 (Final Reconciled Specification Draft / Review Candidate)  
+**Document Governance State:** **FINAL SPECIFICATION DRAFT (REVIEW CANDIDATE)**. This document synthesizes the ratified Version 1.7 baseline with all evaluator recommendations, Section 8 artifact contracts, and consistency audit decisions. Prepared for formal joint ratification by Member 1 and Member 2.  
 **Implementation Constraint:** **STRICTLY HALTED**. Model implementation, eligibility roster generation, prediction loops, metric evaluation, Git commits, and pushes remain strictly unauthorized pending formal joint ratification by Member 1 and Member 2.
 
 ---
-
 ## 1. Problem Definition and Research Objectives
 
 ### 1.1 Problem Statement
@@ -269,7 +268,6 @@ Let $\{d_1, \dots, d_5\}$ be the top-5 selected donors.
    $$\hat{y}_{\text{Model B}, b}[T_0 + k] = \mu_{\text{target}, b}^{(H)} \times \hat{\mathbf{y}}_{\text{ensemble}}^{\text{norm}}[k], \quad \forall k \in \{0, \dots, 167\}$$
 
 ---
-
 ## 7. Evaluation Metrics and Statistical Testing
 
 ### 7.1 Pointwise Performance Metrics
@@ -288,24 +286,41 @@ For each evaluated building $b$ over mutual observed forecast hours $t \in \math
 - **Comparative Cohort Macro-Averaged nMAE:**
   To ensure consistent, unbiased comparative performance evaluation between models, macro-averaged nMAE for both Model A and Model B is calculated across the identical actual paired cohort $S_{\text{paired}}$:
   $$\overline{\text{nMAE}}_{\text{Model A}} = \frac{1}{|S_{\text{valid, nMAE}}|} \sum_{b \in S_{\text{valid, nMAE}}} \text{nMAE}_{\text{Model A}, b}, \quad \overline{\text{nMAE}}_{\text{Model B}} = \frac{1}{|S_{\text{valid, nMAE}}|} \sum_{b \in S_{\text{valid, nMAE}}} \text{nMAE}_{\text{Model B}, b}$$
-  where $S_{\text{valid, nMAE}} = \{b \in S_{\text{paired}} \mid \bar{y}_b > 0 \text{ and } \bar{y}_b \text{ is finite}\}$.
+  where $S_{\text{valid, nMAE}} = \{b \in S_{\text{paired}} \mid \bar{y}_b > 0 \text{ and } \bar{y}_b \text{ is finite}\}$. If $|S_{\text{valid, nMAE}}| = 0$, macro-averaged nMAE is reported as `NaN`.
 - **Zero / Non-Positive Actual Mean Handling:**
-  If $\bar{y}_b \le 0$ or non-finite, $\text{nMAE}_b$ is **mathematically undefined**. Division by zero or silent clipping is strictly prohibited. Any such building in $S_{\text{paired}}$ will be reported as undefined for nMAE and excluded from the macro-average denominator (with count tracked in $N_{\text{undef, nMAE}}$), while its MAE and RMSE remain fully valid and reported in the paired cohort summaries.
+  If $\bar{y}_b \le 0.0$ or is non-finite, $\text{nMAE}_b$ is **mathematically undefined**. Division by zero, adding arbitrary small constants ($\epsilon$), or silent clipping is strictly prohibited. Any such building in $S_{\text{paired}}$ is assigned metric status `UNDEFINED_NMAE`, reported with `nmae = NaN`, and excluded from the macro-average denominator (tracked via `n_undef_nmae` in the condition summary). However, its MAE and RMSE remain fully valid, finite, and included in paired comparisons.
 
-### 7.3 Paired Evaluation Cohort Definition & Cohort Symmetry
-Model comparisons must be conducted strictly on the **actual paired evaluation cohort** $S_{\text{paired}}$:
-- $S_{\text{target, common}}$: Seasonal common target cohort ($N \in \{180, 182, 274, 285\}$).
-- $S_{\text{valid, Model A}}$: Subset with valid Model A forecasts ($\mu_{\text{target}}^{(H)} > 0$).
-- $S_{\text{valid, Model B}}$: Subset with valid Model B forecasts ($|\mathcal{D}_{\text{eligible, ranked}}| \ge 5$).
-- **Paired Cohort:**
-  $$S_{\text{paired}} = S_{\text{valid, Model A}} \cap S_{\text{valid, Model B}}$$
-- **Rule:** The experimental protocol **does not assume** that $S_{\text{paired}}$ is automatically identical to $S_{\text{target, common}}$. The actual paired count $N_{\text{paired}} = |S_{\text{paired}}|$ must be tracked and reported independently for every season and history length.
-- **Identical Comparative Evaluation Cohort:**  
-  All comparative summary metrics for both models—specifically comparative mean MAE, median MAE, mean RMSE, median RMSE, and macro-averaged nMAE—must be calculated strictly over the **exact same actual paired cohort $S_{\text{paired}}$**. Calculating one model's comparative performance metrics over an unshared cohort is strictly prohibited.
+### 7.3 Paired Evaluation Cohort Definition & Three-Level Eligibility Distinction
+To ensure scientific validity and eliminate ambiguity, this protocol establishes a strict three-level eligibility hierarchy:
+
+1. **Level 1 — Forecast-Generation Eligibility (Pre-Execution Preconditions):**
+   Determines whether a model can emit a forecast for a target building $b$ at forecast origin $T_0$ with calibration history length $H$:
+   - **Model A:** Target calibration mean must be strictly positive and finite ($\mu_{\text{target}, b}^{(H)} > 0$).
+   - **Model B:** Target building must possess a valid, non-empty space usage string, positive floor area ($\text{sqm}_{\text{target}} > 0$), and retain at least five eligible ranked donors ($|\mathcal{D}_{\text{eligible, ranked}}| \ge 5$) after all template, area, and overlap gates.
+   - *Failure Consequence:* If Level 1 criteria fail, the model cannot generate a forecast. The pipeline must emit all 168 hourly rows with `predicted = NaN`, assigned diagnostic status `INVALID_PREDICTION`.
+
+2. **Level 2 — Forecast-Metric Validity (Post-Prediction Evaluation):**
+   Determines whether generated forecasts contain sufficient mutual overlap with ground-truth actual observations:
+   - Requires at least 135 mutual valid forecast hours ($|\mathcal{T}_{\text{eval}, b}| \ge 135$, the 80% coverage threshold).
+   - If $|\mathcal{T}_{\text{eval}, b}| < 135$, metrics are undefined; assigned diagnostic status `INSUFFICIENT_FORECAST_COVERAGE` (or `INVALID_PREDICTION` if all 168 predictions were unavailable), and `mae`, `rmse`, `nmae`, and `mean_actual` are serialized as `NaN`.
+   - If $|\mathcal{T}_{\text{eval}, b}| \ge 135$ and $\bar{y}_b > 0$, assigned diagnostic status `VALID` (all metrics finite).
+   - If $|\mathcal{T}_{\text{eval}, b}| \ge 135$ and $\bar{y}_b \le 0$, assigned diagnostic status `UNDEFINED_NMAE` (`mae` and `rmse` finite, `nmae = NaN`).
+
+3. **Level 3 — Statistical Paired-Evaluation Eligibility (Cross-Model Inference):**
+   Determines whether target building $b$ qualifies for paired comparative evaluation between Model A and Model B in condition $(s, H)$:
+   - **Qualification Criterion:** A target building qualifies for paired statistical evaluation in condition $(s, H)$ if and only if **both Model A and Model B produce finite MAE** (i.e. both models attain diagnostic metric status in `{'VALID', 'UNDEFINED_NMAE'}`).
+   - **Paired Cohort Formulation:**
+     $$S_{\text{paired}} = S_{\text{valid, Model A}} \cap S_{\text{valid, Model B}} = \{ b \in S_{\text{target, common}} \mid \text{isfinite}(\text{MAE}_{\text{Model A}, b}) \land \text{isfinite}(\text{MAE}_{\text{Model B}, b}) \}$$
+   - **Independent Reporting Rule:** The protocol **does not assume** that $S_{\text{paired}}$ is identical to $S_{\text{target, common}}$. The actual paired count $N_{\text{paired}} = |S_{\text{paired}}|$ must be tracked and reported independently for every season and history length in `n_paired`.
+   - **Strict Cohort Symmetry:** All comparative summary metrics for both models—specifically comparative mean MAE, median MAE, mean RMSE, median RMSE, and macro-averaged nMAE—must be calculated strictly over the **exact same actual paired cohort $S_{\text{paired}}$**. Calculating one model's comparative performance metrics over an unshared cohort or an unmatched building subset is strictly prohibited.
 
 ### 7.4 Statistical Testing & Multiple Comparisons Correction
-1. **Identical Forecast-Hour Masks:**  
-   For every building $b \in S_{\text{paired}}$, Model A and Model B forecasts are evaluated against ground truth $y_b[t]$ using the **identical timestamp mask** $\mathcal{T}_{\text{eval}, b}$.
+
+1. **Common Timestamp Mask:**  
+   For every building $b \in S_{\text{paired}}$, Model A and Model B forecasts are evaluated against ground truth $y_b[t]$ using the **identical timestamp mask**:
+   $$\mathcal{T}_{\text{eval}, b} = \{ t \in \{0, \dots, 167\} \mid \text{valid}(y_b[t]) \land \text{valid}(\hat{y}_{\text{Model A}, b}[t]) \land \text{valid}(\hat{y}_{\text{Model B}, b}[t]) \}$$
+   where $\text{valid}(x) \iff \text{isfinite}(x) \land x \ge 0.0$. This guarantees that paired error differences reflect model algorithmic differences rather than disparate evaluation windows.
+
 2. **Deterministic Paired Wilcoxon Signed-Rank Test:**  
    Evaluated on building-level paired MAE differences across $S_{\text{paired}}$:
    $$\Delta_b = \text{MAE}_{\text{Model B}, b} - \text{MAE}_{\text{Model A}, b}$$
@@ -315,7 +330,7 @@ Model comparisons must be conducted strictly on the **actual paired evaluation c
    - **Zero Differences Handling:** Zero paired differences ($\Delta_b = 0.0$) are discarded per the original Wilcoxon (1945) method (`zero_method='wilcox'`), reducing the effective sample size to $N_r = N_{\text{paired}} - n_{\text{zero}}$. Pratt's zero-handling method (`zero_method='pratt'`) is strictly prohibited.
    - **Tied Differences Handling:** Absolute differences $|\Delta_b|$ are ranked in ascending order. Ties in $|\Delta_b|$ are assigned average ranks.
    - **Sample Size Edge Cases & Method Specification:**
-     - **Empty Paired Cohort ($N_{\text{paired}} = 0$):** No paired test can be performed. The $p$-value is reported as **undefined (`NaN`)**, NOT 1.0. No bootstrap CI is computed (reported as `[NaN, NaN]`).
+     - **Empty Paired Cohort ($N_{\text{paired}} = 0$):** No paired test can be performed. The test statistic and $p$-value are reported as **undefined (`NaN`)** (`wilcoxon_stat = NaN, p_raw = NaN`). No bootstrap CI is computed (reported as `[NaN, NaN]`).
      - **All-Zero Differences ($N_{\text{paired}} > 0$ and $N_r = 0$):** If all paired differences in a non-empty cohort are exactly zero, no rank test is computed, and the test reports **$W = 0.0, p = 1.0$**. The bootstrap median-difference interval is $[0.0, 0.0]$.
      - **Non-Zero Effective Sample Size ($N_r \ge 1$):** Always use asymptotic normal approximation with continuity correction:
        ```python
@@ -330,6 +345,7 @@ Model comparisons must be conducted strictly on the **actual paired evaluation c
        ```
      - **Academic Caveat on Normal Approximation:** It is formally acknowledged that the normal approximation can be inaccurate for small sample sizes, particularly when ties occur. The resulting $p$-values are asymptotic normal approximations and are not described as exact.
      - **Pinned Dependencies:** `scipy==1.11.4`, `numpy==1.26.4`.
+
 3. **Reproducible Non-Parametric Bootstrap Confidence Intervals:**  
    Confidence intervals (95%) for median paired differences are computed by resampling entire buildings with replacement:
    - **Resampling Unit:** Entire buildings $b \in S_{\text{paired}}$ are resampled with replacement. Resampling individual hourly readings is strictly forbidden.
@@ -341,6 +357,7 @@ Model comparisons must be conducted strictly on the **actual paired evaluation c
    - **Percentile Calculation Convention:** Empirical 2.5th and 97.5th percentiles of the 1,000 bootstrap replicate medians are calculated using standard **linear interpolation** (`method='linear'` in NumPy $\ge 1.22.0$, corresponding to Hyndman & Fan Type 7):
      $$\text{CI}_{95\%} = \Big[ \text{np.percentile}(\hat{\boldsymbol{\theta}}^*, 2.5, \text{method='linear'}), \; \text{np.percentile}(\hat{\boldsymbol{\theta}}^*, 97.5, \text{method='linear'}) \Big]$$
    - BCa (Bias-Corrected and Accelerated) bootstrap is permanently rejected.
+
 4. **Multiple Testing Correction Across the Complete 16-Comparison Family:**  
    The experimental matrix comprises a complete family of exactly $M = 16$ planned pairwise hypothesis tests (4 seasons $\times$ 4 calibration lengths).
    - **Handling Unavailable Comparisons ($N_{\text{paired}} = 0$):**  
@@ -368,8 +385,27 @@ Model comparisons must be conducted strictly on the **actual paired evaluation c
 > **Scientific Interpretation Boundary:** Neither the Wilcoxon $p$-values nor the bootstrap confidence intervals should be interpreted as definitive evidence of independent cross-site generalizability. Both must be strictly interpreted as descriptive within-sample comparisons across the four evaluated campus cohorts.
 
 ---
-
 ## 8. Data Interface Contracts and File-Level Schemas (Amended for V1.8)
+
+### 8.0 Canonical Artifact Inventory, Path Authority, and Interface Responsibilities
+This protocol establishes the canonical output paths, artifact granularities, and interface boundaries for all generated artifacts. The directory paths defined below are the supreme authoritative specifications for the project; implementation scripts must conform to these paths and responsibilities.
+
+#### Canonical Artifact Inventory:
+| Artifact Name | Canonical File Path | Expected Row Count | Granularity / Entity | Interface Responsibility |
+| :--- | :--- | :---: | :--- | :--- |
+| **Building Eligibility Roster** | `artifacts/eligibility/building_eligibility_roster.csv` | **1,260** | One row per `(building_id, season)` | Target cohort filtering and seasonal admission flags |
+| **Hourly Forecast Predictions** | `outputs/predictions/predictions.csv` | **1,237,824** | One row per `(season, history_days, model, building_id, timestamp)` | Hourly point forecasts and ground-truth consumption across Common Target Cohort |
+| **Building-Level Performance Metrics** | `outputs/metrics/metrics.csv` | **7,368** | One row per `(season, history_days, model, building_id)` | Granular error metrics, sample coverage, and four-tier diagnostic status flags |
+| **Condition-Level Statistical Tests** | `outputs/metrics/statistical_tests.csv` | **16** | One row per `(season, history_days)` | Condition summaries, paired Wilcoxon signed-rank tests, bootstrap CIs, and multiplicity adjustments |
+| **Operational Failure Log** | `outputs/logs/pipeline_failures.log` | *Dynamic* | Execution events / stack traces | Runtime exceptions, pipeline faults, and unhandled batch errors |
+
+#### Architectural Authority & CLI Interface Responsibilities:
+- **Protocol Precedence:** The canonical directory hierarchy (`artifacts/eligibility/`, `outputs/predictions/`, `outputs/metrics/`, `outputs/logs/`) defined in this protocol is authoritative and binding for all final publications, verification audits, and reproducibility evaluations.
+- **Separation of Metric Responsibilities:**
+  - `outputs/metrics/metrics.csv` records granular **building-level** evaluation results across all 7,368 evaluated instances ($921 \text{ admitted target buildings} \times 4 \text{ histories} \times 2 \text{ models}$).
+  - `outputs/metrics/statistical_tests.csv` records aggregate **condition-level** hypothesis test statistics across the fixed family of 16 experimental conditions ($4 \text{ seasons} \times 4 \text{ histories}$).
+  - These two artifacts serve fundamentally different analytical purposes and must NOT be conflated into a single file or directory destination.
+- **Implementation Alignment Note:** Existing implementation scripts (`src/pipeline.py` and `evaluation/evaluator.py`) historically directed summary condition metrics to `evaluation/metrics.csv` and predictions to `evaluation/predictions.csv`. Existing code does NOT yet conform to this canonical separation. In post-ratification Phase 2 (code refinement), pipeline and evaluator CLI arguments must be updated or invoked with explicit path flags to produce both discrete metric artifacts at their canonical locations.
 
 ### 8.1 Long-Format Building Eligibility Roster (`artifacts/eligibility/building_eligibility_roster.csv`)
 - **Dimensions:** Exactly 1,260 data rows (315 target buildings $\times$ 4 seasonal forecast origins) $\times$ 18 columns.
@@ -378,83 +414,97 @@ Model comparisons must be conducted strictly on the **actual paired evaluation c
   1. `building_id` (`string`, mandatory): Unique BDG2 building identifier.
   2. `site_id` (`string`, mandatory): Target campus holdout site (`Bull`, `Panther`, `Robin`, `Bobcat`).
   3. `season` (`string`, mandatory): `'Summer_2016'`, `'Autumn_2016'`, `'Winter_2017'`, `'Spring_2017'`.
-  4. `forecast_origin` (`string`, mandatory): ISO 8601 string (`YYYY-MM-DD HH:MM:SS`).
-  5. `cal24_valid_count` (`int64`, mandatory): Valid readings in $[T_0 - 24\text{h}, T_0)$ ($0 \le n \le 24$).
-  6. `cal24_pass` (`boolean`, mandatory): `True` if `cal24_valid_count` $\ge 23$ ($95.83\%$), else `False`.
-  7. `cal72_valid_count` (`int64`, mandatory): Valid readings in $[T_0 - 72\text{h}, T_0)$ ($0 \le n \le 72$).
-  8. `cal72_pass` (`boolean`, mandatory): `True` if `cal72_valid_count` $\ge 69$ ($95.83\%$), else `False`.
-  9. `cal168_valid_count` (`int64`, mandatory): Valid readings in $[T_0 - 168\text{h}, T_0)$ ($0 \le n \le 168$).
-  10. `cal168_pass` (`boolean`, mandatory): `True` if `cal168_valid_count` $\ge 160$ ($95.24\%$), else `False`.
-  11. `cal336_valid_count` (`int64`, mandatory): Valid readings in $[T_0 - 336\text{h}, T_0)$ ($0 \le n \le 336$).
-  12. `cal336_pass` (`boolean`, mandatory): `True` if `cal336_valid_count` $\ge 320$ ($95.24\%$), else `False`.
-  13. `cal_all_pass` (`boolean`, mandatory): Exact boolean conjunction:
-      $$\text{cal\_all\_pass} = \text{cal24\_pass} \land \text{cal72\_pass} \land \text{cal168\_pass} \land \text{cal336\_pass}$$
-  14. `fc168_valid_count` (`int64`, mandatory): Valid readings in $[T_0, T_0 + 168\text{h})$ ($0 \le n \le 168$).
-  15. `fc168_pass` (`boolean`, mandatory): `True` if `fc168_valid_count` $\ge 135$ ($80.36\%$), else `False`.
-  16. `cohort_pass` (`boolean`, mandatory): Primary eligibility admission predicate:
-      $$\text{cohort\_pass} = \text{cal\_all\_pass} \land \text{fc168\_pass}$$
-  17. `exclusion_reason` (`string`, mandatory): `'NONE'` if `cohort_pass == True`; otherwise semicolon-delimited failure codes (e.g. `'UNMETERED_2016'`, `'FAIL_CAL336'`, `'FAIL_FC168'`).
-  18. `primaryspaceusage` (`string`, mandatory): Space usage string copied from `metadata.csv`.
-- **Expected Roster Partition:**
-  - Summer 2016: 180 passing, 135 failing.
-  - Autumn 2016: 182 passing, 133 failing.
-  - Winter 2017: 274 passing, 41 failing.
-  - Spring 2017: 285 passing, 30 failing.
-  - Total: 921 passing instances, 339 failing instances ($921 + 339 = 1,260$).
+  4. `forecast_origin` (`string`, mandatory): Origin timestamp in ISO 8601 (`YYYY-MM-DD HH:MM:SS`).
+  5. `cal24_valid_count` (`int64`, mandatory): Valid hours in $[T_0 - 24\text{h}, T_0)$ (integer $0 \dots 24$).
+  6. `cal24_pass` (`bool`, mandatory): True if `cal24_valid_count` $\ge 23$.
+  7. `cal72_valid_count` (`int64`, mandatory): Valid hours in $[T_0 - 72\text{h}, T_0)$ (integer $0 \dots 72$).
+  8. `cal72_pass` (`bool`, mandatory): True if `cal72_valid_count` $\ge 69$.
+  9. `cal168_valid_count` (`int64`, mandatory): Valid hours in $[T_0 - 168\text{h}, T_0)$ (integer $0 \dots 168$).
+  10. `cal168_pass` (`bool`, mandatory): True if `cal168_valid_count` $\ge 160$.
+  11. `cal336_valid_count` (`int64`, mandatory): Valid hours in $[T_0 - 336\text{h}, T_0)$ (integer $0 \dots 336$).
+  12. `cal336_pass` (`bool`, mandatory): True if `cal336_valid_count` $\ge 320$.
+  13. `cal_all_pass` (`bool`, mandatory): True if all four calibration passes are True.
+  14. `fc168_valid_count` (`int64`, mandatory): Valid ground-truth hours in $[T_0, T_0 + 168\text{h})$ ($0 \dots 168$).
+  15. `fc168_pass` (`bool`, mandatory): True if `fc168_valid_count` $\ge 135$.
+  16. `cohort_pass` (`bool`, mandatory): Final inclusion flag (`cal_all_pass` and `fc168_pass`). Must equal True for exactly 921 rows across the four seasons ($180 + 182 + 274 + 285$).
+  17. `exclusion_reason` (`string`, nullable): Explanatory reason if `cohort_pass` is False; `"NONE"` if True.
+  18. `primaryspaceusage` (`string`, nullable): Primary building function from metadata.
 
 ### 8.2 Hourly Predictions Interface (`outputs/predictions/predictions.csv`)
-- **Granularity:** One row per `(season, history_days, model, building_id, timestamp)`.
-- **Row Cardinality (Admitted Common Target Cohort):** Exactly **1,237,824 rows** ($921 \text{ passing target instances} \times 4 \text{ histories} \times 2 \text{ models} \times 168 \text{ hours}$).
+- **Dimensions:** Exactly 1,237,824 data rows ($921 \text{ admitted target buildings} \times 4 \text{ calibration lengths} \times 2 \text{ models} \times 168 \text{ forecast hours}$) $\times$ 9 columns.
+- **Primary Key:** Composite `(season, history_days, model, building_id, timestamp)`.
 - **Columns (9):**
-  1. `season` (`string`, mandatory): `'Summer_2016'`, `'Autumn_2016'`, `'Winter_2017'`, `'Spring_2017'`.
-  2. `forecast_start` (`string`, mandatory): ISO 8601 string (`YYYY-MM-DD HH:MM:SS`).
-  3. `building_id` (`string`, mandatory): Target building identifier.
-  4. `site_id` (`string`, mandatory): Target campus identifier.
-  5. `history_days` (`int64`, mandatory): `1`, `3`, `7`, `14`.
-  6. `model` (`string`, mandatory): `'Model_A'`, `'Model_B'`.
-  7. `timestamp` (`string`, mandatory): Hourly timestamp in $[T_0, T_0 + 168\text{h})$. Exactly 168 discrete hours.
-  8. `actual` (`float64`, nullable): Observed ground-truth consumption. Serialized as empty field `""` if missing in raw meter data. Strictly non-negative ($\ge 0.0$) and finite.
-  9. `predicted` (`float64`, nullable): Point prediction. Serialized as `"NaN"` or empty field `""` if intentionally unavailable. Non-null values must be finite and $\ge 0.0$.
-- **Intentional Unavailability vs. Runtime Failure Semantics:**
-  - *Intentional Unavailability:* When a building admitted to the Common Target Cohort fails model eligibility gates (e.g. Model B finds $<5$ ranked donors, or Model A has $\mu_{\text{target}} \le 0$), all 168 rows are retained with `predicted = NaN` and ground truth preserved. This preserves dimensional uniformity and model parity.
-  - *Operational Failure Logging:* Any runtime exception, pipeline crash, or hardware fault must NOT emit silent `NaN` predictions; it must be recorded to a separate execution failure log (`outputs/logs/pipeline_failures.log`) and abort the batch.
+  1. `season` (`string`, mandatory): Evaluation season.
+  2. `forecast_start` (`string`, mandatory): Canonical origin timestamp in ISO 8601 (`YYYY-MM-DD HH:MM:SS`).
+  3. `building_id` (`string`, mandatory): Unique target building ID.
+  4. `site_id` (`string`, mandatory): Target campus (`Bull`, `Panther`, `Robin`, `Bobcat`).
+  5. `history_days` (`int64`, mandatory): Evaluated history length (`1`, `3`, `7`, `14`).
+  6. `model` (`string`, mandatory): Canonical model identifier: `'Model A'`, `'Model B'`.
+  7. `timestamp` (`string`, mandatory): Pointwise forecast hour in ISO 8601.
+  8. `actual` (`float64`, nullable): Observed consumption in kWh. NaN if meter reading unavailable.
+  9. `predicted` (`float64`, nullable): Model forecast in kWh. NaN if unavailable or ineligible.
+- **Retained-NaN Policy for Predictions:**
+  If a target building cannot generate a forecast under a given model (e.g. Model B has $<5$ eligible donors, or Model A has $\mu_{\text{target}} \le 0$), the pipeline must still emit all 168 hourly rows with `predicted = NaN`. Slices must never be dropped or omitted.
+- **Operational Failure Log (`outputs/logs/pipeline_failures.log`):**
+  Unrecoverable batch exceptions or pipeline faults must be appended to this log with an ISO 8601 timestamp, condition identifier, error class, and full traceback.
 
 ### 8.3 Building-Level Performance Metrics (`outputs/metrics/metrics.csv`)
 - **Granularity:** One row per `(season, history_days, model, building_id)`.
-- **Expected Evaluated Rows:** Exactly **7,368 rows** ($921 \times 4 \times 2$).
+- **Expected Evaluated Rows:** Exactly **7,368 rows** ($921 \text{ admitted target instances} \times 4 \text{ history lengths} \times 2 \text{ models}$).
+- **Mathematical Justification of Row Count:**  
+  The Common Target Cohort contains exactly 921 admitted seasonal instances across the four seasons (Summer 2016: 180, Autumn 2016: 182, Winter 2017: 274, Spring 2017: 285). Each admitted instance is evaluated across exactly 4 calibration history lengths (1, 3, 7, 14 days) and exactly 2 models (`Model A`, `Model B`). Therefore, the total row count is:
+  $$\text{Total Rows} = 921 \times 4 \times 2 = 7,368 \text{ rows}$$
 - **Columns (12):**
   1. `season` (`string`, mandatory): Evaluation season.
   2. `forecast_start` (`string`, mandatory): ISO 8601 timestamp.
   3. `building_id` (`string`, mandatory): Unique target ID.
   4. `site_id` (`string`, mandatory): Target campus.
   5. `history_days` (`int64`, mandatory): `1`, `3`, `7`, `14`.
-  6. `model` (`string`, mandatory): `'Model_A'`, `'Model_B'`.
-  7. `valid_forecast_hours` (`int64`, mandatory): Count of evaluated mutual hours ($|\mathcal{T}_{\text{eval}, b}|$). Equals $0$ when prediction is invalid.
-  8. `mean_actual` (`float64`, nullable): Ground truth mean $\bar{y}_b$ computed over $\mathcal{T}_{\text{eval}, b}$. Serialized as `"NaN"` if prediction is invalid ($|\mathcal{T}_{\text{eval}, b}| = 0$).
-  9. `mae` (`float64`, nullable): Pointwise MAE over $\mathcal{T}_{\text{eval}, b}$. Serialized as `"NaN"` if prediction is invalid.
-  10. `rmse` (`float64`, nullable): Pointwise RMSE over $\mathcal{T}_{\text{eval}, b}$. Serialized as `"NaN"` if prediction is invalid ($\text{RMSE} \ge \text{MAE}$).
-  11. `nmae` (`float64`, nullable): Normalized MAE ($\text{MAE} / \bar{y}_b$). Serialized as `"NaN"` if prediction is invalid or $\bar{y}_b \le 0$.
+  6. `model` (`string`, mandatory): Canonical model identifier: `'Model A'`, `'Model B'`.
+  7. `valid_forecast_hours` (`int64`, mandatory): Count of evaluated mutual hours ($|\mathcal{T}_{\text{eval}, b}|$). An evaluated mutual hour requires both a valid prediction (finite float $\ge 0.0$) and a valid observed actual reading (finite float $\ge 0.0$) at the identical timestamp. Strictly $0 \le |\mathcal{T}_{\text{eval}, b}| \le 168$. Equals $0$ when all predictions are unavailable or when zero observed actuals overlap.
+  8. `mean_actual` (`float64`, nullable): Ground truth mean $\bar{y}_b = \frac{1}{|\mathcal{T}_{\text{eval}, b}|} \sum_{t \in \mathcal{T}_{\text{eval}, b}} y_t$ computed strictly over the evaluated mutual window $\mathcal{T}_{\text{eval}, b}$ when $|\mathcal{T}_{\text{eval}, b}| \ge 135$. Serialized as `"NaN"` whenever fewer than 135 mutually valid forecast hours exist (strictly enforced for both `INVALID_PREDICTION` and `INSUFFICIENT_FORECAST_COVERAGE`).
+  9. `mae` (`float64`, nullable): Pointwise MAE over $\mathcal{T}_{\text{eval}, b}$ when $|\mathcal{T}_{\text{eval}, b}| \ge 135$. Serialized as `"NaN"` if $|\mathcal{T}_{\text{eval}, b}| < 135$.
+  10. `rmse` (`float64`, nullable): Pointwise RMSE over $\mathcal{T}_{\text{eval}, b}$ when $|\mathcal{T}_{\text{eval}, b}| \ge 135$. Serialized as `"NaN"` if $|\mathcal{T}_{\text{eval}, b}| < 135$ ($\text{RMSE} \ge \text{MAE}$).
+  11. `nmae` (`float64`, nullable): Normalized MAE ($\text{MAE} / \bar{y}_b$) when $|\mathcal{T}_{\text{eval}, b}| \ge 135$ and $\bar{y}_b > 0$. Serialized as `"NaN"` if $|\mathcal{T}_{\text{eval}, b}| < 135$ or $\bar{y}_b \le 0$.
   12. `metric_status` (`string`, mandatory): Diagnostic evaluation status flag.
+- **Definition of Valid Hourly Prediction:**
+  An individual hourly prediction is valid under this protocol if and only if it is finite and strictly non-negative ($\hat{y} \ge 0.0$ and $\text{isfinite}(\hat{y})$). A non-null entry that is negative, infinite, or `NaN` does not constitute a valid prediction.
 - **Four-Tier `metric_status` Precedence Hierarchy:**
-  1. **Precedence 1 (Highest):** `'INVALID_PREDICTION'` — Triggered when model produced no forecast (`predicted` is `NaN`). Output: `valid_forecast_hours = 0`, `mean_actual = NaN`, `mae = NaN`, `rmse = NaN`, `nmae = NaN`.
-  2. **Precedence 2:** `'INSUFFICIENT_FORECAST_COVERAGE'` — Triggered when model produced forecast, but mutual observed hours $|\mathcal{T}_{\text{eval}, b}| < 135$. Output: error metrics are `NaN`.
-  3. **Precedence 3:** `'UNDEFINED_NMAE'` — Triggered when forecast is valid, $|\mathcal{T}_{\text{eval}, b}| \ge 135$, MAE and RMSE are valid finite floats, but mean actual load $\bar{y}_b \le 0$ or non-finite. Output: `nmae = NaN`.
-  4. **Precedence 4 (Lowest):** `'VALID'` — Triggered when all criteria pass; MAE, RMSE, and nMAE are all valid finite floats.
+  1. **Precedence 1 (Highest):** `'INVALID_PREDICTION'` — Triggered when all 168 hourly predictions for the building-condition instance are unavailable (e.g. target building failed model eligibility gates such as Model B $< 5$ ranked donors, Model A baseline mean $\mu_{\text{target}} \le 0$, or all 168 predictions are `NaN`). Under this status:
+     - `valid_forecast_hours = 0`
+     - `mean_actual = NaN`
+     - `mae = NaN`, `rmse = NaN`, `nmae = NaN`
+  2. **Precedence 2:** `'INSUFFICIENT_FORECAST_COVERAGE'` — Triggered when at least one valid prediction ($\ge 0.0$ and finite) exists in the 168-hour window, but fewer than 135 mutually valid prediction/actual timestamps remain ($|\mathcal{T}_{\text{eval}, b}| < 135$). Under this status:
+     - `valid_forecast_hours` records the exact count of mutual timestamps ($0 \le n \le 134$).
+     - `mean_actual = NaN` (explicitly undefined because forecast coverage fails the 80% threshold).
+     - `mae = NaN`, `rmse = NaN`, `nmae = NaN`.
+     - *Explicit Coverage Cases Governed by Precedence 2:*
+       - *Zero-Overlap Case ($|\mathcal{T}_{\text{eval}, b}| = 0$):* Model produced valid predictions, but zero valid actual observations overlap in the forecast window (e.g. total meter failure or complete outage during forecast week). Because valid predictions exist, this is categorized as coverage insufficiency, NOT invalid prediction. Output: `valid_forecast_hours = 0`, `mean_actual = NaN`, and all error metrics are `NaN`.
+       - *Partial-Overlap Case ($1 \le |\mathcal{T}_{\text{eval}, b}| \le 134$):* Model produced valid predictions and some ground-truth actuals exist, but mutual overlap fails the 80% threshold ($< 135$ hours). Output: `valid_forecast_hours = n` ($1 \le n \le 134$), `mean_actual = NaN`, and all error metrics are `NaN`.
+  3. **Precedence 3:** `'UNDEFINED_NMAE'` — Sufficient Overlap Case ($|\mathcal{T}_{\text{eval}, b}| \ge 135$) with Non-Positive Ground Truth: Triggered when at least 135 mutually valid hours exist, MAE and RMSE are valid finite non-negative floats, but the ground-truth mean actual consumption is finite and non-positive ($\bar{y}_b \le 0.0$). Under this status:
+     - `valid_forecast_hours = n` ($135 \le n \le 168$)
+     - `mean_actual = \bar{y}_b \le 0.0`
+     - `mae = float`, `rmse = float`
+     - `nmae = NaN`
+  4. **Precedence 4 (Lowest):** `'VALID'` — Sufficient Overlap Case ($|\mathcal{T}_{\text{eval}, b}| \ge 135$) with Positive Ground Truth: Triggered when all evaluation criteria pass. Under this status:
+     - `valid_forecast_hours = n` ($135 \le n \le 168$)
+     - `mean_actual = \bar{y}_b > 0.0`
+     - `mae = float`, `rmse = float`, `nmae = float` (all finite, non-negative floats with $\text{RMSE} \ge \text{MAE}$).
 
 ### 8.4 Condition-Level Statistical Evaluation Table (`outputs/metrics/statistical_tests.csv`)
 - **Dimensions:** Exactly 16 data rows (4 seasons $\times$ 4 calibration history lengths) $\times$ 18 columns.
 - **Columns (18):**
-  1. `season` (`string`, mandatory): Evaluation season.
+  1. `season` (`string`, mandatory): Evaluation season (`'Summer_2016'`, `'Autumn_2016'`, `'Winter_2017'`, `'Spring_2017'`).
   2. `history_days` (`int64`, mandatory): `1`, `3`, `7`, `14`.
   3. `n_target` (`int64`, mandatory): Common Target Cohort size ($180, 182, 274, 285$).
   4. `n_model_a` (`int64`, mandatory): Target buildings with valid Model A forecast ($\mu_{\text{target}} > 0$).
   5. `n_model_b` (`int64`, mandatory): Target buildings with valid Model B forecast ($|\mathcal{D}_{\text{eligible, ranked}}| \ge 5$).
-  6. `n_paired` (`int64`, mandatory): Actual paired evaluation cohort count ($N_{\text{paired}} = |S_{\text{valid, A}} \cap S_{\text{valid, B}}|$).
-  7. `n_undef_nmae` (`int64`, mandatory): Buildings in $S_{\text{paired}}$ with $\bar{y}_b \le 0$.
+  6. `n_paired` (`int64`, mandatory): Actual paired evaluation cohort count ($N_{\text{paired}} = |S_{\text{valid, Model A}} \cap S_{\text{valid, Model B}}|$).
+  7. `n_undef_nmae` (`int64`, mandatory): Buildings in $S_{\text{paired}}$ with $\bar{y}_b \le 0.0$.
   8. `mean_mae_model_a` (`float64`, nullable): Arithmetic mean of Model A MAE evaluated strictly over $S_{\text{paired}}$. `"NaN"` if $N_{\text{paired}} = 0$.
   9. `mean_mae_model_b` (`float64`, nullable): Arithmetic mean of Model B MAE evaluated strictly over $S_{\text{paired}}$. `"NaN"` if $N_{\text{paired}} = 0$.
-  10. `macro_nmae_model_a` (`float64`, nullable): Macro-averaged nMAE for Model A evaluated strictly over $S_{\text{valid, nMAE}}$. `"NaN"` if $N_{\text{valid, nMAE}} = 0$.
-  11. `macro_nmae_model_b` (`float64`, nullable): Macro-averaged nMAE for Model B evaluated strictly over $S_{\text{valid, nMAE}}$. `"NaN"` if $N_{\text{valid, nMAE}} = 0$.
+  10. `macro_nmae_model_a` (`float64`, nullable): Macro-averaged nMAE for Model A evaluated strictly over $S_{\text{valid, nMAE}}$. `"NaN"` if $|S_{\text{valid, nMAE}}| = 0$.
+  11. `macro_nmae_model_b` (`float64`, nullable): Macro-averaged nMAE for Model B evaluated strictly over $S_{\text{valid, nMAE}}$. `"NaN"` if $|S_{\text{valid, nMAE}}| = 0$.
   12. `median_paired_diff` (`float64`, nullable): $\text{Median}(\{\text{MAE}_{\text{Model B}, b} - \text{MAE}_{\text{Model A}, b}\})$ over $S_{\text{paired}}$. Explicit interpretation: $\Delta = \text{MAE}_B - \text{MAE}_A$; $\Delta < 0$ means Model B has lower MAE (Model B superior); $\Delta > 0$ means Model A has lower MAE (Model A superior). `"NaN"` if $N_{\text{paired}} = 0$; `0.0` if $N_r = 0$.
   13. `ci_95_low` (`float64`, nullable): 2.5th percentile of 1,000 bootstrap replicate medians. `"NaN"` if $N_{\text{paired}} = 0$; `0.0` if $N_r = 0$.
   14. `ci_95_high` (`float64`, nullable): 97.5th percentile of 1,000 bootstrap replicate medians. `"NaN"` if $N_{\text{paired}} = 0$; `0.0` if $N_r = 0$.
@@ -472,22 +522,22 @@ rng = np.random.Generator(np.random.PCG64(42 + condition_index))
 ```
 
 #### Authoritative Canonical Condition Index Mapping Table:
-- **Summer 2016 ($m = 0 \dots 3$):**
+- **Summer 2016** (`season_idx = 0`):
   - $m = 0$: 24h (1d) $\implies \text{Seed } 42$
   - $m = 1$: 72h (3d) $\implies \text{Seed } 43$
   - $m = 2$: 168h (7d) $\implies \text{Seed } 44$
   - $m = 3$: 336h (14d) $\implies \text{Seed } 45$
-- **Autumn 2016 ($m = 4 \dots 7$):**
+- **Autumn 2016** (`season_idx = 1`):
   - $m = 4$: 24h (1d) $\implies \text{Seed } 46$
   - $m = 5$: 72h (3d) $\implies \text{Seed } 47$
   - $m = 6$: 168h (7d) $\implies \text{Seed } 48$
   - $m = 7$: 336h (14d) $\implies \text{Seed } 49$
-- **Winter 2017 ($m = 8 \dots 11$):**
+- **Winter 2017** (`season_idx = 2`):
   - $m = 8$: 24h (1d) $\implies \text{Seed } 50$
   - $m = 9$: 72h (3d) $\implies \text{Seed } 51$
   - $m = 10$: 168h (7d) $\implies \text{Seed } 52$
   - $m = 11$: 336h (14d) $\implies \text{Seed } 53$
-- **Spring 2017 ($m = 12 \dots 15$):**
+- **Spring 2017** (`season_idx = 3`):
   - $m = 12$: 24h (1d) $\implies \text{Seed } 54$
   - $m = 13$: 72h (3d) $\implies \text{Seed } 55$
   - $m = 14$: 168h (7d) $\implies \text{Seed } 56$
@@ -503,6 +553,27 @@ The forecasting pipeline enforces strict contract boundaries across five modules
 
 #### Automated Artifact Validation Assertions (Pre-Commit / Pipeline Exit):
 ```python
+import numpy as np
+import pandas as pd
+from pathlib import Path
+
+# Execution Contract: Formal Post-Implementation Artifact Verification Contract
+# All paths are relative to the repository working directory root.
+# NOTE: Current implementation code does not yet export building-level metrics (outputs/metrics/metrics.csv).
+# This verification harness represents the post-implementation compliance contract for Phase 2.
+REPO_ROOT = Path('.')
+ROSTER_PATH = REPO_ROOT / 'artifacts/eligibility/building_eligibility_roster.csv'
+PRED_PATH = REPO_ROOT / 'outputs/predictions/predictions.csv'
+METR_PATH = REPO_ROOT / 'outputs/metrics/metrics.csv'
+STAT_PATH = REPO_ROOT / 'outputs/metrics/statistical_tests.csv'
+
+# Check artifact presence and load dataframes when executing post-implementation suite
+# In pre-implementation / specification verification, confirm file path alignment:
+assert ROSTER_PATH == Path('artifacts/eligibility/building_eligibility_roster.csv')
+assert PRED_PATH == Path('outputs/predictions/predictions.csv')
+assert METR_PATH == Path('outputs/metrics/metrics.csv')
+assert STAT_PATH == Path('outputs/metrics/statistical_tests.csv')
+
 # VAL-PRED-1: Prediction Schema Integrity
 assert list(df_pred.columns) == ['season', 'forecast_start', 'building_id', 'site_id', 
                                  'history_days', 'model', 'timestamp', 'actual', 'predicted']
@@ -516,10 +587,26 @@ assert len(df_pred) == 1237824, f"Expected 1,237,824 rows, got {len(df_pred)}"
 slice_sizes = df_pred.groupby(['season', 'history_days', 'model', 'building_id']).size()
 assert (slice_sizes == 168).all(), "Every building-history-model slice must have exactly 168 rows"
 
-# VAL-PRED-4: Continuous Hourly Timestamps
-for (season, t0), grp in df_pred.groupby(['season', 'forecast_start']):
-    expected_ts = pd.date_range(start=t0, periods=168, freq='1h')
-    assert (pd.to_datetime(grp['timestamp'].unique()) == expected_ts).all(), f"Timestamp sequence misaligned in {season}"
+# VAL-PRED-4: Canonical Forecast Origins & Continuous Hourly Timestamps (Order-Independent)
+CANONICAL_ORIGINS = {
+    'Summer_2016': '2016-07-18 00:00:00',
+    'Autumn_2016': '2016-10-17 00:00:00',
+    'Winter_2017': '2017-01-16 00:00:00',
+    'Spring_2017': '2017-04-17 00:00:00'
+}
+for season_name, expected_origin in CANONICAL_ORIGINS.items():
+    season_starts = df_pred[df_pred['season'] == season_name]['forecast_start'].unique()
+    assert len(season_starts) == 1 and season_starts[0] == expected_origin, (
+        f"Forecast origin misaligned for {season_name}. Expected {expected_origin}, got {season_starts}"
+    )
+    grp = df_pred[(df_pred['season'] == season_name) & (df_pred['forecast_start'] == expected_origin)]
+    expected_ts = pd.date_range(start=expected_origin, periods=168, freq='1h')
+    
+    actual_unique_ts = pd.DatetimeIndex(
+        pd.to_datetime(grp['timestamp'], errors='raise').unique()
+    ).sort_values()
+    assert len(actual_unique_ts) == 168, f"Expected 168 unique timestamps in {season_name}, got {len(actual_unique_ts)}"
+    assert actual_unique_ts.equals(expected_ts), f"Timestamp sequence misaligned in {season_name}"
 
 # VAL-PRED-5: Non-Negative Finite Predictions
 valid_p = df_pred['predicted'].dropna()
@@ -530,27 +617,221 @@ unavail_slices = df_pred[df_pred['predicted'].isna()].groupby(['season', 'histor
 assert (unavail_slices == 168).all(), "Unavailable predictions must retain all 168 hourly rows with NaN"
 
 # VAL-PRED-7: Cross-Model Ground-Truth Parity
-act_a = df_pred[df_pred['model']=='Model_A'].set_index(['season','history_days','building_id','timestamp'])['actual']
-act_b = df_pred[df_pred['model']=='Model_B'].set_index(['season','history_days','building_id','timestamp'])['actual']
+act_a = df_pred[df_pred['model']=='Model A'].set_index(['season','history_days','building_id','timestamp'])['actual']
+act_b = df_pred[df_pred['model']=='Model B'].set_index(['season','history_days','building_id','timestamp'])['actual']
 assert act_a.equals(act_b), "Cross-model ground truth actual values must be bit-for-bit identical"
 
-# VAL-METR-1: Metrics Schema Integrity
+# VAL-PRED-8: Roster-to-Prediction Common Target Cohort Parity & Roster Integrity
+ROSTER_EXPECTED_COLUMNS = [
+    'building_id', 'site_id', 'season', 'forecast_origin',
+    'cal24_valid_count', 'cal24_pass', 'cal72_valid_count', 'cal72_pass',
+    'cal168_valid_count', 'cal168_pass', 'cal336_valid_count', 'cal336_pass',
+    'cal_all_pass', 'fc168_valid_count', 'fc168_pass', 'cohort_pass',
+    'exclusion_reason', 'primaryspaceusage'
+]
+assert list(df_roster.columns) == ROSTER_EXPECTED_COLUMNS, "df_roster schema mismatch or column ordering violation"
+assert len(df_roster) == 1260, f"Expected 1,260 eligibility roster rows, got {len(df_roster)}"
+
+# Enforce primary key null rejection and uniqueness on raw roster before filtering
+assert df_roster[['season', 'building_id']].notna().all().all(), (
+    "Null values detected in roster primary keys"
+)
+assert df_roster.duplicated(subset=['season', 'building_id']).sum() == 0, (
+    "Duplicate primary keys (season, building_id) detected in raw df_roster"
+)
+
+# Strict pandas boolean dtype check and rejection of nulls
+assert pd.api.types.is_bool_dtype(df_roster['cohort_pass']), "cohort_pass column must have strict boolean dtype"
+assert df_roster['cohort_pass'].notna().all(), "cohort_pass column contains null values"
+
+# Filter admitted cohort without drop_duplicates
+roster_admitted = df_roster[df_roster['cohort_pass'] == True][['season', 'building_id']]
+assert len(roster_admitted) == 921, f"Expected exactly 921 passing target instances in roster, got {len(roster_admitted)}"
+
+# Exact Common Target Cohort parity with df_pred
+pred_cohort = df_pred[['season', 'building_id']].drop_duplicates()
+assert len(pred_cohort) == 921, f"Expected exactly 921 unique target instances in df_pred, got {len(pred_cohort)}"
+assert set(map(tuple, roster_admitted.values)) == set(map(tuple, pred_cohort.values)), (
+    "Common Target Cohort (season, building_id) instances in df_pred must exactly match admitted roster instances"
+)
+
+# VAL-METR-1: Metrics Schema Integrity, Exact Cardinality, and Status Domain
 assert list(df_metr.columns) == ['season', 'forecast_start', 'building_id', 'site_id', 
                                  'history_days', 'model', 'valid_forecast_hours', 'mean_actual', 
                                  'mae', 'rmse', 'nmae', 'metric_status']
 assert len(df_metr) == 7368, f"Expected 7,368 metric rows, got {len(df_metr)}"
 
-# VAL-METR-2: Error Metric Ordering & Status Integrity
+ALLOWED_METRIC_STATUSES = {
+    'VALID',
+    'UNDEFINED_NMAE',
+    'INVALID_PREDICTION',
+    'INSUFFICIENT_FORECAST_COVERAGE',
+}
+assert set(df_metr['metric_status'].unique()).issubset(ALLOWED_METRIC_STATUSES), (
+    f"Unexpected metric_status values found: {set(df_metr['metric_status'].unique()) - ALLOWED_METRIC_STATUSES}"
+)
+
+# Verify that the four status categories form an exhaustive partition of all 7,368 rows
+n_valid = (df_metr['metric_status'] == 'VALID').sum()
+n_undef_nmae = (df_metr['metric_status'] == 'UNDEFINED_NMAE').sum()
+n_inv = (df_metr['metric_status'] == 'INVALID_PREDICTION').sum()
+n_ins = (df_metr['metric_status'] == 'INSUFFICIENT_FORECAST_COVERAGE').sum()
+assert n_valid + n_undef_nmae + n_inv + n_ins == 7368, "Status partition is not exhaustive across all 7,368 rows"
+
+# VAL-METR-2: Error Metric Ordering & Status Integrity (Scale-Aware Numerical Tolerance)
+# Mathematically RMSE >= MAE (Jensen's inequality). When error is constant across all hours,
+# RMSE == MAE mathematically, but IEEE 754 floating-point sqrt() rounding can yield RMSE < MAE
+# on the order of machine epsilon. We enforce RMSE >= MAE with a scale-aware tolerance of 1e-12.
 valid_m = df_metr[df_metr['metric_status'] == 'VALID']
-assert (valid_m['rmse'] >= valid_m['mae']).all() and (valid_m['mae'] >= 0.0).all(), "RMSE >= MAE >= 0 violation"
 assert (valid_m['valid_forecast_hours'] >= 135).all(), "Valid metrics must have >= 135 evaluation hours"
+assert np.isfinite(valid_m['mean_actual']).all() and (valid_m['mean_actual'] > 0.0).all(), (
+    "VALID status requires strictly positive finite mean_actual"
+)
+assert np.isfinite(valid_m['mae']).all() and (valid_m['mae'] >= 0.0).all(), "Valid MAE must be finite and >= 0.0"
+assert np.isfinite(valid_m['rmse']).all() and (valid_m['rmse'] >= 0.0).all(), "Valid RMSE must be finite and >= 0.0"
+assert np.isfinite(valid_m['nmae']).all() and (valid_m['nmae'] >= 0.0).all(), "Valid nMAE must be finite and >= 0.0"
 
-# VAL-METR-3: Undefined Metric Integrity
-undef_m = df_metr[df_metr['metric_status'] == 'INVALID_PREDICTION']
-assert (undef_m['valid_forecast_hours'] == 0).all() and undef_m['mean_actual'].isna().all() and undef_m['mae'].isna().all()
+# Scale-aware Jensen inequality assertion
+scale_tol = 1e-12 * np.maximum(1.0, valid_m['mae'])
+assert (valid_m['rmse'] >= valid_m['mae'] - scale_tol).all(), (
+    f"RMSE < MAE violation beyond numerical tolerance detected in VALID metrics. "
+    f"Max violation: {(valid_m['mae'] - valid_m['rmse']).max()}"
+)
 
-# Assertion: Canonical Family Cardinality (M = 16)
+# VAL-METR-3A: Composite Key Completeness & Slice Dimension Verification
+COMPOSITE_KEYS = ['season', 'history_days', 'model', 'building_id']
+assert df_pred[COMPOSITE_KEYS].notna().all().all(), "Null values detected in df_pred composite keys"
+assert df_metr[COMPOSITE_KEYS].notna().all().all(), "Null values detected in df_metr composite keys"
+
+pred_key_counts = df_pred.groupby(COMPOSITE_KEYS).size()
+assert list(pred_key_counts.index.names) == COMPOSITE_KEYS, "pred_key_counts index names mismatch"
+assert (pred_key_counts == 168).all(), "Every composite key in df_pred must contain exactly 168 rows"
+
+# VAL-METR-3B: INVALID_PREDICTION Cross-Validation
+# Verify that all 168 predictions are unavailable and all metrics are NaN
+inv_pred_keys = df_metr[df_metr['metric_status'] == 'INVALID_PREDICTION'][COMPOSITE_KEYS]
+if len(inv_pred_keys) > 0:
+    inv_pred_merge = df_pred.merge(inv_pred_keys, on=COMPOSITE_KEYS, how='inner')
+    assert (df_metr[df_metr['metric_status'] == 'INVALID_PREDICTION']['valid_forecast_hours'] == 0).all(), (
+        "INVALID_PREDICTION must have valid_forecast_hours == 0"
+    )
+    assert inv_pred_merge['predicted'].isna().all(), (
+        "INVALID_PREDICTION requires all 168 prediction values to be NaN"
+    )
+    assert df_metr[df_metr['metric_status'] == 'INVALID_PREDICTION']['mean_actual'].isna().all(), (
+        "INVALID_PREDICTION must have mean_actual == NaN"
+    )
+    assert df_metr[df_metr['metric_status'] == 'INVALID_PREDICTION']['mae'].isna().all(), (
+        "INVALID_PREDICTION must have mae == NaN"
+    )
+    assert df_metr[df_metr['metric_status'] == 'INVALID_PREDICTION']['rmse'].isna().all(), (
+        "INVALID_PREDICTION must have rmse == NaN"
+    )
+    assert df_metr[df_metr['metric_status'] == 'INVALID_PREDICTION']['nmae'].isna().all(), (
+        "INVALID_PREDICTION must have nmae == NaN"
+    )
+
+# VAL-METR-3C: INSUFFICIENT_FORECAST_COVERAGE Cross-Validation
+# Verify at least one valid prediction exists, valid_forecast_hours in [0, 134], and metrics are NaN
+ins_pred_keys = df_metr[df_metr['metric_status'] == 'INSUFFICIENT_FORECAST_COVERAGE'][COMPOSITE_KEYS]
+if len(ins_pred_keys) > 0:
+    ins_pred_merge = df_pred.merge(ins_pred_keys, on=COMPOSITE_KEYS, how='inner')
+    ins_pred_vals = ins_pred_merge['predicted'].dropna()
+    assert (
+        ins_pred_merge['predicted'].isna()
+        | (np.isfinite(ins_pred_merge['predicted']) & (ins_pred_merge['predicted'] >= 0.0))
+    ).all(), "Predictions in INSUFFICIENT_FORECAST_COVERAGE slices must be NaN or finite and >= 0.0"
+    
+    ins_valid_counts = (
+        ins_pred_merge[np.isfinite(ins_pred_merge['predicted']) & (ins_pred_merge['predicted'] >= 0.0)]
+        .groupby(COMPOSITE_KEYS).size()
+    )
+    assert (ins_valid_counts >= 1).all() and len(ins_valid_counts) == len(ins_pred_keys), (
+        "INSUFFICIENT_FORECAST_COVERAGE requires at least one valid prediction per slice"
+    )
+    ins_hours = df_metr[df_metr['metric_status'] == 'INSUFFICIENT_FORECAST_COVERAGE']['valid_forecast_hours']
+    assert ((ins_hours >= 0) & (ins_hours <= 134)).all(), (
+        "INSUFFICIENT_FORECAST_COVERAGE valid_forecast_hours must be between 0 and 134"
+    )
+    assert df_metr[df_metr['metric_status'] == 'INSUFFICIENT_FORECAST_COVERAGE']['mean_actual'].isna().all(), (
+        "INSUFFICIENT_FORECAST_COVERAGE must have mean_actual == NaN"
+    )
+    assert df_metr[df_metr['metric_status'] == 'INSUFFICIENT_FORECAST_COVERAGE']['mae'].isna().all(), (
+        "INSUFFICIENT_FORECAST_COVERAGE must have mae == NaN"
+    )
+    assert df_metr[df_metr['metric_status'] == 'INSUFFICIENT_FORECAST_COVERAGE']['rmse'].isna().all(), (
+        "INSUFFICIENT_FORECAST_COVERAGE must have rmse == NaN"
+    )
+    assert df_metr[df_metr['metric_status'] == 'INSUFFICIENT_FORECAST_COVERAGE']['nmae'].isna().all(), (
+        "INSUFFICIENT_FORECAST_COVERAGE must have nmae == NaN"
+    )
+
+# VAL-METR-4: UNDEFINED_NMAE Status Integrity
+undef_nmae_m = df_metr[df_metr['metric_status'] == 'UNDEFINED_NMAE']
+if len(undef_nmae_m) > 0:
+    assert (undef_nmae_m['valid_forecast_hours'] >= 135).all(), "UNDEFINED_NMAE must have >= 135 valid hours"
+    assert (
+        np.isfinite(undef_nmae_m['mean_actual'])
+        & (undef_nmae_m['mean_actual'] <= 0.0)
+    ).all(), "UNDEFINED_NMAE requires finite mean_actual <= 0.0"
+    assert np.isfinite(undef_nmae_m['mae']).all() and (undef_nmae_m['mae'] >= 0.0).all(), "UNDEFINED_NMAE requires finite MAE >= 0.0"
+    assert np.isfinite(undef_nmae_m['rmse']).all() and (undef_nmae_m['rmse'] >= 0.0).all(), "UNDEFINED_NMAE requires finite RMSE >= 0.0"
+    assert undef_nmae_m['nmae'].isna().all(), "UNDEFINED_NMAE requires nMAE to be NaN"
+
+# VAL-METR-5: Cross-Table Mutual Forecast Hours Verification
+# Verify composite-key uniqueness and complete bi-directional key-set equality between predictions and metrics
+pred_keys = set(pred_key_counts.index)
+assert len(df_metr.set_index(COMPOSITE_KEYS).index) == 7368, "df_metr row count mismatch"
+assert df_metr.duplicated(subset=COMPOSITE_KEYS).sum() == 0, "Duplicate composite keys in df_metr"
+metr_keys = set(df_metr.set_index(COMPOSITE_KEYS).index)
+assert pred_keys == metr_keys, "Composite key set mismatch between df_pred and df_metr"
+
+# Recompute mutual valid forecast hours: both actual and predicted must be finite and >= 0.0
+valid_actual = (df_pred['actual'] >= 0.0) & np.isfinite(df_pred['actual'])
+valid_pred = (df_pred['predicted'] >= 0.0) & np.isfinite(df_pred['predicted'])
+df_pred_work = df_pred.copy()
+df_pred_work['mutual_valid'] = valid_actual & valid_pred
+
+# Group and count valid hours per composite key; reindex across all keys (filling zero-overlap groups with 0)
+computed_hours = (
+    df_pred_work.groupby(COMPOSITE_KEYS)['mutual_valid']
+    .sum()
+    .astype(int)
+    .reindex(df_metr.set_index(COMPOSITE_KEYS).index, fill_value=0)
+)
+assert (df_metr.set_index(COMPOSITE_KEYS)['valid_forecast_hours'].values == computed_hours.values).all(), (
+    "Discrepancy detected between df_metr['valid_forecast_hours'] and mutual valid prediction/actual count"
+)
+
+# VAL-STAT-SCHEMA: Statistical Tests Table Schema Integrity
+STAT_EXPECTED_COLUMNS = [
+    'season', 'history_days', 'n_target', 'n_model_a', 'n_model_b', 'n_paired', 'n_undef_nmae',
+    'mean_mae_model_a', 'mean_mae_model_b', 'macro_nmae_model_a', 'macro_nmae_model_b',
+    'median_paired_diff', 'ci_95_low', 'ci_95_high', 'wilcoxon_stat', 'p_raw', 'p_bh', 'p_bonf'
+]
+assert list(df_stat.columns) == STAT_EXPECTED_COLUMNS, (
+    f"df_stat columns mismatch.\nExpected: {STAT_EXPECTED_COLUMNS}\nActual: {list(df_stat.columns)}"
+)
 assert len(df_stat) == 16, f"Expected exactly 16 statistical test rows, got {len(df_stat)}"
+
+# STAT-PAIRED-1: Statistical Table N_paired Cross-Table Consistency
+for (s_name, h_val), grp in df_metr.groupby(['season', 'history_days']):
+    valid_a_bldgs = set(grp[
+        (grp['model'] == 'Model A') &
+        grp['metric_status'].isin(['VALID', 'UNDEFINED_NMAE']) &
+        np.isfinite(grp['mae'])
+    ]['building_id'])
+    valid_b_bldgs = set(grp[
+        (grp['model'] == 'Model B') &
+        grp['metric_status'].isin(['VALID', 'UNDEFINED_NMAE']) &
+        np.isfinite(grp['mae'])
+    ]['building_id'])
+    computed_n_paired = len(valid_a_bldgs.intersection(valid_b_bldgs))
+    stat_row = df_stat[(df_stat['season'] == s_name) & (df_stat['history_days'] == h_val)]
+    assert len(stat_row) == 1, f"Expected 1 stat row for ({s_name}, {h_val}), got {len(stat_row)}"
+    assert stat_row['n_paired'].iloc[0] == computed_n_paired, (
+        f"n_paired mismatch for condition ({s_name}, {h_val}): df_stat has {stat_row['n_paired'].iloc[0]}, recomputed {computed_n_paired}"
+    )
 
 # STAT-1: Tier 1 Available Tests (Domain & Hierarchy, N_paired > 0)
 avail = df_stat[df_stat['n_paired'] > 0]
@@ -569,17 +850,18 @@ p_bh_seq = sorted_stat['p_bh'].values
 assert np.all(p_bh_seq[:-1] <= p_bh_seq[1:]), "BH adjusted p-values must be monotonic in rank-sorted order"
 
 # Edge Case Assertion: All-Zero Differences (N_paired > 0, N_r == 0)
-zero_diffs = df_stat[(df_stat['n_paired'] > 0) & (df_stat['median_paired_diff'] == 0.0) & (df_stat['ci_95_high'] == 0.0)]
-if len(zero_diffs) > 0:
-    assert (zero_diffs['wilcoxon_stat'] == 0.0).all() and (zero_diffs['p_raw'] == 1.0).all() and (zero_diffs['p_bh'] == 1.0).all()
+zero_diff_conditions = df_stat[(df_stat['n_paired'] > 0) & (df_stat['wilcoxon_stat'] == 0.0)]
+for idx, row in zero_diff_conditions.iterrows():
+    assert row['p_raw'] == 1.0, f"Expected p_raw == 1.0 for all-zero difference condition, got {row['p_raw']}"
+    assert row['ci_95_low'] == 0.0 and row['ci_95_high'] == 0.0, "Expected CI == [0.0, 0.0] for all-zero differences"
 ```
 
 #### Distinction Between Specification Approval and Implementation Testing:
-- **Specification Approval:** Formal adoption of the mathematical formulations, assertion bounds, column types, and edge-case rules in this protocol.
-- **Implementation-Phase Testing:** Coding the Python assertions, executing test suites against synthetic datasets, and running CI validation harnesses during Phase 1.
+- **Decoupled Governance:** Joint approval of this Protocol Version 1.8 constitutes formal agreement on the **written artifact schemas, data structures, and programmatic assertions**.
+- **Execution Sequencing:** Execution of these assertions against pipeline artifacts belongs to **Phase 2 Implementation Verification**, after pipeline model code and artifact exporters are refined.
+- **Pre-Commit Verification:** Once artifacts are generated, running this assertion suite serves as an automated pre-commit and pipeline-exit gate. Any assertion failure indicates a regression or contract breach that blocks pipeline sign-off.
 
 ---
-
 ## 9. Master Numerical and Edge-Case Register
 
 | Scenario / Parameter | Mathematical Rule / Boundary | Operational Action |
@@ -606,9 +888,12 @@ if len(zero_diffs) > 0:
 | **Distance Finiteness Gate** | Any component or $D$ is non-finite | **Reject candidate donor; do not rank.** |
 | **Eligible Donors for Model B** | $\|\mathcal{D}_{\text{eligible, ranked}}\| < 5$ | **Reject forecast; retain 168 rows with `predicted = NaN`. NEVER reduce $k$.** |
 | **Top-5 Tie-Breaking** | Equal distance $D$, then usage, then ID | **Option B: Strict IEEE 754 float total order, unrounded.** |
-| **Comparative Summary Cohort** | Both models evaluated across identical cohort | **Calculated over $S_{\text{paired}}$ exclusively (mean/median MAE, RMSE, nMAE).** |
-| **nMAE Actual Mean** | $\bar{y}_b \le 0$ or non-finite | **Flag as undefined; exclude from macro denominator ($N_{\text{undef, nMAE}}$).** |
-| **Empty Paired Cohort ($N_{\text{paired}} = 0$)** | Statistical comparison unavailable | **Report $p_{\text{raw}} = \text{NaN}$, $\text{CI} = [\text{NaN}, \text{NaN}]$, $p_{\text{BH}} = 1.0$, $p_{\text{Bonf}} = 1.0$.** |
+| **Canonical Model Identifiers** | Consistency across pipeline, evaluator, and protocol | **`Model A` and `Model B` (space-delimited string literals).** |
+| **Building-Level Metrics Cardinality**| $921 \text{ admitted instances} \times 4 \text{ histories} \times 2 \text{ models}$ | **Exactly 7,368 evaluated rows in `outputs/metrics/metrics.csv`.** |
+| **Statistical Table Cardinality** | $4 \text{ seasons} \times 4 \text{ history lengths}$ | **Exactly 16 summary rows in `outputs/metrics/statistical_tests.csv`.** |
+| **Paired Evaluation Cohort** | Both models have finite MAE | **$S_{\text{paired}} = S_{\text{valid, Model A}} \cap S_{\text{valid, Model B}}$, evaluated over identical timestamp mask $\mathcal{T}_{\text{eval}, b}$.** |
+| **nMAE Actual Mean** | $\bar{y}_b \le 0$ or non-finite | **Flag as `UNDEFINED_NMAE`; exclude from macro denominator ($N_{\text{undef, nMAE}}$).** |
+| **Empty Paired Cohort ($N_{\text{paired}} = 0$)** | Statistical comparison unavailable | **Report $p_{\text{raw}} = \text{NaN}$, $W = \text{NaN}$, $\text{CI} = [\text{NaN}, \text{NaN}]$, $p_{\text{BH}} = 1.0$, $p_{\text{Bonf}} = 1.0$.** |
 | **Wilcoxon All-Zero Edge Case** | $N_{\text{paired}} > 0$ and $N_r = 0$ | **Report $W = 0.0$, $p_{\text{raw}} = 1.0$, $\text{CI} = [0.0, 0.0]$, $p_{\text{BH}} = 1.0$, $p_{\text{Bonf}} = 1.0$.** |
 | **Wilcoxon SciPy Method** | $N_r \ge 1$ (all non-zero sample sizes) | **Always `method='approx'`, `correction=True`, `zero_method='wilcox'` (Pratt zero-handling strictly prohibited).** |
 | **Wilcoxon Null Hypothesis** | Center of symmetry under symmetry assumption | **Evaluates zero location ($H_0: \theta = 0$); "continuous" descriptor removed.** |
@@ -620,10 +905,9 @@ if len(zero_diffs) > 0:
 | **Metrics Status Precedence** | Diagnostic status for evaluation validity | **`INVALID_PREDICTION` > `INSUFFICIENT_FORECAST_COVERAGE` > `UNDEFINED_NMAE` > `VALID`.** |
 
 ---
-
 ## 10. Protocol Version 1.8 Change Log
 
-| Section | Topic | Protocol Version 1.7 | Protocol Version 1.8 (Proposed Draft) | Rationale |
+| Section | Topic | Protocol Version 1.7 | Protocol Version 1.8 (Final Specification Draft) | Rationale |
 | :---: | :--- | :--- | :--- | :--- |
 | **2.2** | Missing-Reading Semantics | Unspecified in V1.7 body | Added explicit neutral unavailable-reading clause; prohibited assuming missing readings are zero. | Reconciled with Dataset Audit 3 and Correction Register. |
 | **3.1** | Donor Site Inventory | Listed phantom site `Tiger` ($N=112$) and incorrect site counts | Corrected donor counts across 15 sites totaling exactly 1,263 buildings (`Cockatoo` 117, `Rat` 305, `Mouse` 7; removed `Tiger`). | Reconciled with Dataset Audit 1 evidence. |
@@ -631,26 +915,29 @@ if len(zero_diffs) > 0:
 | **5.1** | Model A Seasonal Donors | Unspecified in V1.7 body | Documented verified donor counts: Summer (1,146), Autumn (1,138), Winter (1,160), Spring (1,161; includes Swan). | Reconciled with Seasonal Eligibility Audit. |
 | **5.2** | Empty Donor Pool Guard | Unspecified | Added defensive check: if $|\mathcal{D}_A| = 0$, raise fatal `EmptyDonorPoolError`. | Defensive programming standard. |
 | **6.2** | Model B Symmetry | Ambiguous donor vector source | Clarified that target and donor similarity vectors both derive from $[T_0 - H, T_0)$. | Reconciled with Clarification Audit Investigation A. |
+| **7.3** | Eligibility Hierarchy | Blended forecast eligibility and evaluation validity | Formulated strict three-level hierarchy: Level 1 (generation), Level 2 (metric validity), Level 3 (paired evaluation). | Evaluator recommendation & governance audit. |
+| **7.3, 7.4**| Common Timestamp Mask | Evaluated pointwise on individual model masks | Mandated identical timestamp mask $\mathcal{T}_{\text{eval}, b}$ for both models over $S_{\text{paired}}$. | Evaluator recommendation & consistency audit. |
 | **7.4** | Bootstrap RNG Policy | Shared single generator `PCG64(42)` | Adopted condition-independent seeds $\text{seed}_m = 42 + m$ with canonical index $m = 0 \dots 15$. | Reconciled with Clarification Audit Investigation B and DEC-04. |
+| **8.0** | Canonical Artifact Inventory | Unspecified in V1.7 body | Established 5 canonical artifact paths, explicit separation between building-level metrics and condition summaries. | Reconciled with Architecture & Path Authority Review. |
 | **8.1** | Eligibility Roster Schema | Classified as UNRESOLVED in Section 9 | Formalized 18-column long-format schema for 1,260-row `building_eligibility_roster.csv`. | Reconciled with Clarification Audit Investigation C and DEC-01. |
-| **8.2** | Predictions CSV Schema | Unspecified in V1.7 body | Formalized 9-column schema, retained-`NaN` policy, 1,237,824 row expectation, and failure log. | Reconciled with Interface Addendum Section 2 and DEC-02. |
-| **8.3** | Metrics CSV Schema | Unspecified in V1.7 body | Formalized 12-column schema, 7,368 row expectation, and 4-tier `metric_status` precedence hierarchy. | Reconciled with Interface Addendum Section 3 and DEC-03. |
+| **8.2** | Predictions CSV Schema | Unspecified in V1.7 body | Formalized 9-column schema, retained-`NaN` policy, 1,237,824 row expectation, and failure log. Canonical `'Model A'` / `'Model B'`. | Reconciled with Interface Addendum Section 2 and DEC-02. |
+| **8.3** | Building Metrics Schema | Unspecified in V1.7 body | Formalized 12-column schema, 7,368 row expectation, mathematical justification ($921 \times 4 \times 2$), and 4-tier status precedence. | Reconciled with Interface Addendum Section 3 and DEC-03. |
 | **8.4** | Statistical Tests Schema | 11-column text table in Section 7.6 | Formalized 18-column long-format schema for 16-row `statistical_tests.csv`. | Reconciled with Interface Addendum Section 4. |
-| **8.6** | Automated Assertions | Unspecified in V1.7 body | Codified full assertion suite (VAL-PRED-1 to 7, VAL-METR-1 to 3, and three-tier STAT-1 to 5). | Reconciled with Consistency Audit Check 10 and DEC-05. |
+| **8.6** | Automated Assertions | Unspecified in V1.7 body | Codified full execution contract and assertion suite (VAL-PRED-1 to 8, VAL-METR-1 to 5, and STAT-1 to STAT-PAIRED-1). | Reconciled with Consistency Audit Check 10, DEC-05, and technical refinements. |
+| **Document**| Canonical Model Identifiers | Inconsistent (`Model_A` vs `Model A`) | Standardized throughout as space-delimited string literals: `'Model A'` and `'Model B'`. | Harmonized with pipeline and evaluator codebase. |
 
 ---
-
 ## 11. Governance Status, Outstanding Confirmations, and Implementation Hold
 
 ### 11.1 Authoritative Governance Status
-- **Draft Status:** This document is a **proposed draft amendment** prepared for final team review.
-- **Member 2 Review Status:** Member 2 has reviewed the interface specifications on 2026-11-19, approving DEC-01 (roster), DEC-02 (predictions), DEC-03 (metrics status), DEC-04 (bootstrap seeds and mapping), and approving DEC-05 with clarifications.
+- **Document State:** This document represents the **Consolidated Experimental Protocol Version 1.8 (Final Reconciled Specification Draft / Review Candidate)**.
+- **Member 2 Review Status:** Member 2 reviewed the interface specifications on 2026-11-19, approving DEC-01 (roster), DEC-02 (predictions), DEC-03 (metrics status), DEC-04 (bootstrap seeds and mapping), and approving DEC-05 with clarifications. All evaluator recommendations and technical refinements from subsequent read-only audits have been fully incorporated.
 - **Joint Ratification Requirement:** Full adoption of Protocol Version 1.8 requires execution of `joint_v1.8_ratification.md` signed jointly by Member 1 and Member 2.
 
 ### 11.2 Outstanding Matters for Final Joint Ratification
-1. Joint execution of `joint_v1.8_ratification.md` incorporating this proposed draft into the repository.
-2. Formal adoption of the DEC-05 specification approval decoupling (approving the written assertion specifications while deferring test execution to Phase 1).
-3. Authorization to lift the implementation halt upon execution of the joint ratification document.
+1. Joint execution of `joint_v1.8_ratification.md` confirming adoption of this final specification draft.
+2. Formal adoption of the DEC-05 specification approval decoupling (approving the written assertion specifications while deferring automated suite execution to Phase 2).
+3. Authorization to lift the implementation halt upon execution of the joint ratification document to commence Phase 2 implementation alignment.
 
 ### 11.3 Implementation Halt Reaffirmed
 **ALL PROJECT IMPLEMENTATION REMAINS STRICTLY HALTED.**  
@@ -662,4 +949,4 @@ if len(zero_diffs) > 0:
 
 ---
 
-*Proposed draft protocol compiled for team review. Implementation remains strictly halted pending joint sign-off.*
+*Final reconciled specification draft compiled for formal team review. Implementation remains strictly halted pending joint sign-off.*

@@ -72,15 +72,30 @@ def load_metadata_records(metadata_path: Union[str, Path]) -> List[Dict]:
     return records
 
 
+def get_electricity_building_ids(electricity_path: Union[str, Path]) -> Set[str]:
+    """
+    Reads the header of electricity_cleaned.csv and returns the set of building IDs.
+    """
+    with open(electricity_path, "r", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        return {col.strip() for col in header[1:] if col.strip()}
+
+
 def partition_metadata_records(
     meta_records: List[Dict],
+    electricity_building_ids: Optional[Set[str]] = None,
 ) -> Tuple[List[Dict], List[Dict], List[Dict]]:
     """
     Strict site-level partition into:
         1. Target buildings (Bull, Panther, Robin, Bobcat)
         2. Model A candidate donor pool (all 15 donor sites)
         3. Model B candidate donor pool (15 donor sites with valid usage string)
+    Optionally filters by electricity_building_ids if provided.
     """
+    if electricity_building_ids is not None:
+        meta_records = [r for r in meta_records if r["building_id"] in electricity_building_ids]
+
     target_buildings = [r for r in meta_records if r["site_id"] in TARGET_SITES]
     donor_all = [r for r in meta_records if r["site_id"] in DONOR_SITES]
     donor_model_b = [r for r in donor_all if is_valid_usage_string(r["primaryspaceusage"])]
@@ -197,10 +212,17 @@ def evaluate_target_eligibility_gates(
     cohort_pass = bool(cal24_pass and cal72_pass and cal168_pass and cal336_pass and fc80_pass)
 
     return {
+        "cal24_valid_count": c24,
         "cal24_pass": cal24_pass,
+        "cal72_valid_count": c72,
         "cal72_pass": cal72_pass,
+        "cal168_valid_count": c168,
         "cal168_pass": cal168_pass,
+        "cal336_valid_count": c336,
         "cal336_pass": cal336_pass,
+        "cal_all_pass": bool(cal24_pass and cal72_pass and cal168_pass and cal336_pass),
+        "fc168_valid_count": c_fc,
+        "fc168_pass": fc80_pass,
         "fc80_pass": fc80_pass,
         "cohort_pass": cohort_pass,
     }

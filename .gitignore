@@ -87,6 +87,10 @@ data/*.json
 evaluation/sample_*.csv
 evaluation/sample_*.json
 
+# Large hourly predictions files (>100MB)
+outputs/predictions/
+evaluation/predictions.csv
+
 # Explicitly allow data/README.md to be tracked
 !data/
 !data/README.md
