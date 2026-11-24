@@ -144,6 +144,63 @@ class TestStatisticalInferenceAndPairedMasks(unittest.TestCase):
         self.assertGreaterEqual(p_val, 0.0)
         self.assertLessEqual(p_val, 1.0)
 
+    def test_paired_difference_sign_convention_and_reversal_detection(self):
+        """
+        Verifies that delta_b is strictly defined as MAE(Model B) - MAE(Model A).
+        Catches and rejects any reversed sign convention (MAE(Model A) - MAE(Model B)).
+        """
+        # Case 1: Model B performs strictly better (MAE_B = 10, MAE_A = 25)
+        # Expected delta_b = 10 - 25 = -15.0 (negative indicates Model B improvement)
+        mae_a_better = 25.0
+        mae_b_better = 10.0
+        records_b_superior = []
+        for hour in range(168):
+            ts = f"2016-07-18 {hour:02d}:00:00"
+            act = 100.0
+            # Model A predicts 125 (MAE = 25)
+            # Model B predicts 110 (MAE = 10)
+            records_b_superior.append({
+                "season": "Summer_2016",
+                "forecast_start": "2016-07-18 00:00:00",
+                "building_id": "B_Sign_Test_1",
+                "site_id": "Panther",
+                "history_days": 1,
+                "model": "Model A",
+                "timestamp": ts,
+                "actual": act,
+                "predicted": act + mae_a_better,
+            })
+            records_b_superior.append({
+                "season": "Summer_2016",
+                "forecast_start": "2016-07-18 00:00:00",
+                "building_id": "B_Sign_Test_1",
+                "site_id": "Panther",
+                "history_days": 1,
+                "model": "Model B",
+                "timestamp": ts,
+                "actual": act,
+                "predicted": act + mae_b_better,
+            })
+
+        stat_rows, _ = evaluate_statistical_tests(records_b_superior)
+        r = [row for row in stat_rows if row["season"] == "Summer_2016" and row["history_days"] == 1][0]
+        
+        # Canonical difference: MAE_B - MAE_A
+        expected_delta = mae_b_better - mae_a_better  # -15.0
+        reversed_delta = mae_a_better - mae_b_better  # +15.0
+
+        # Assert correct negative sign when Model B is superior
+        self.assertAlmostEqual(r["median_paired_diff"], expected_delta, places=4)
+        self.assertLess(r["median_paired_diff"], 0.0, "Model B superiority must yield negative paired delta")
+        
+        # Explicitly assert that it does NOT equal the reversed sign
+        self.assertNotAlmostEqual(r["median_paired_diff"], reversed_delta, places=4,
+                                 msg="Reversed sign detected: median_paired_diff was MAE_A - MAE_B instead of MAE_B - MAE_A")
+
+        # CI bounds must also be negative for Model B superiority
+        self.assertLess(r["ci_95_low"], 0.0)
+        self.assertLess(r["ci_95_high"], 0.0)
+
     def test_paired_mask_recalculation(self):
         """Verifies that paired difference is recomputed strictly over intersection mask."""
         records = []
