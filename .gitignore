@@ -91,10 +91,12 @@ evaluation/sample_*.json
 outputs/predictions/
 evaluation/predictions.csv
 
-# Explicitly allow data/README.md to be tracked
+# Explicitly allow data/README.md and verified BDG2 input files to be tracked
 !data/
 !data/README.md
 !data/**/README.md
+!data/electricity_cleaned.csv
+!data/metadata.csv
 
 # Testing & coverage
 .pytest_cache/

@@ -201,13 +201,17 @@ cold-start-energy-forecasting/
 ## 7. Setup & Operational Guide
 
 ### Prerequisites
-- Python 3.10+
+- Python 3.10+ (tested on Python 3.14.4 with `.venv`)
+- Git & Git LFS (`git-lfs`, required for `data/electricity_cleaned.csv`)
 - Virtual environment (`venv` or `conda`)
 
 ```bash
-# Clone the repository
+# Clone the repository and pull the Git LFS dataset (data/electricity_cleaned.csv)
+git lfs install
 git clone https://github.com/kashish-debug/cold-start-energy-forecasting.git
 cd cold-start-energy-forecasting
+git checkout integrate-remote-implementation
+git lfs pull
 
 # Create and activate virtual environment
 python -m venv .venv
@@ -216,7 +220,7 @@ python -m venv .venv
 # On Linux/macOS:
 source .venv/bin/activate
 
-# Install pinned dependencies
+# Install dependencies
 pip install -r requirements.txt
 ```
 
