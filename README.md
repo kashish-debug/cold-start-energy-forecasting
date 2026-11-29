@@ -225,7 +225,7 @@ pip install -r requirements.txt
 ```
 
 ### Running the Unit Test Suite
-To execute the complete 46-test unit and contract suite across models, evaluator, data loader, and V1.8 contracts:
+To execute the complete 51-test unit and contract suite across models, evaluator, data loader, and V1.8 contracts:
 ```bash
 python -m unittest discover -s tests -v
 ```
